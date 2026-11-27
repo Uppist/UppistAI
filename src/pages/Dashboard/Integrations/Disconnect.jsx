@@ -5,7 +5,12 @@ import { useState } from "react";
 import { toast } from "react-toastify";
 import api from "../../../api/axios";
 
-export default function Disconnect({ detail, onClose, onDisconnect }) {
+export default function Disconnect({
+  detail,
+  channelId,
+  onClose,
+  onDisconnect,
+}) {
   const [loading, setLoading] = useState(false);
   // console.log(detail);
   function handleDisconnect() {
@@ -14,8 +19,11 @@ export default function Disconnect({ detail, onClose, onDisconnect }) {
     const token = localStorage.getItem("Token");
     const headers = { Authorization: `Bearer ${token}` };
 
-    //channel === whatsapp
-    if (detail === "WhatsApp Business API") {
+    if (channelId != null) {
+      api.delete(`/channels/whatsapp/${channelId}`, { headers }).then((res) => {
+        console.log(res.data);
+      });
+    } else if (detail === "WhatsApp Business API") {
       api.delete("/channels/whatsapp", { headers }).then((res) => {
         console.log(res.data);
       });

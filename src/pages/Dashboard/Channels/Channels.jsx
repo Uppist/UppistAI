@@ -62,7 +62,7 @@ export default function Channels() {
       return;
     }
 
-    console.log(conversation.sessionId);
+    // console.log(conversation.sessionId);
 
     setIsLoadingConversation(true);
     const token = localStorage.getItem("Token");

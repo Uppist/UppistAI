@@ -40,7 +40,7 @@ export default function GetDocumentsProvider({ children }) {
       // console.log(res.data);
       setDocuments(res.data.documents);
     } catch (err) {
-      console.log(err.response);
+      // console.log(err.response);
     }
   }, [isAuthenticated, setDocuments]);
 

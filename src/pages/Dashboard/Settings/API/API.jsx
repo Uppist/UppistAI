@@ -37,7 +37,7 @@ export default function API() {
       });
   }
 
-  console.log(listAPI);
+  // console.log(listAPI);
 
   // useEffect(() => {
   //   const interval = setInterval(() => {

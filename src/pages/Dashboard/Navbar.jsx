@@ -1,6 +1,6 @@
 /** @format */
 
-import { useContext, useMemo, useState } from "react";
+import { useContext, useState } from "react";
 import { useLocation } from "react-router-dom";
 import { UserContext } from "../../contexts/Context";
 import Notifications from "./Notifications";
@@ -13,14 +13,10 @@ export default function Navbar() {
   const location = useLocation();
   const path = location.pathname;
 
-  const hasUnreadNotifications = useMemo(() => {
-    if (!Array.isArray(notifications)) return false;
-
-    return notifications.some(
-      (item) => !item?.read && !readIds.includes(item.id),
-    );
-  }, [notifications, readIds]);
-
+  const readNotify = Array.isArray(notifications)
+    ? notifications.map((notification) => notification?.readAt)
+    : [];
+  const hasUnreadNotification = readNotify.some((readAt) => readAt === null);
   let title = "";
 
   if (path === "/dashboard") {
@@ -41,7 +37,7 @@ export default function Navbar() {
       <span className="text-black text-2xl font-semibold px-6">{title}</span>
 
       <div className="pr-6 cursor-pointer">
-        {!hasUnreadNotifications ? (
+        {hasUnreadNotification === false ? (
           <svg
             width="20"
             onClick={() => setIsNotify(true)}

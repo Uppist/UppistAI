@@ -172,7 +172,7 @@ export default function UserContainer() {
                 </svg>
 
                 {openSvg === index && (
-                  <div className="absolute flex flex-col bg-white top-5 z-10 right-0 shadow-lg rounded-lg p-3.5 gap-y-2.5 ">
+                  <div className="absolute flex flex-col bg-white top-5 z-10 right-0 shadow-lg rounded-lg p-3.5 gap-y-2.5 w-max ">
                     {/*Suspend User */}
                     <span
                       className="flex items-center gap-x-1.5  text-sm font-medium text-light-black p-2 cursor-pointer hover:bg-slate-100"

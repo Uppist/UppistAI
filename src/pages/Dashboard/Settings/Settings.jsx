@@ -26,7 +26,7 @@ export default function Settings() {
     <div className="flex flex-col gap-y-5 p-6">
       {/*If onboarding is not complete */}
 
-      {showBanner && (
+      {/* {showBanner && (
         <div className="flex items-center gap-x-10">
           <div
             className="flex items-center gap-x-4 cursor-pointer"
@@ -62,7 +62,7 @@ export default function Settings() {
             </span>
           </div>
         </div>
-      )}
+      )} */}
 
       <div className="p-1 border border-light-grey rounded-xl w-fit flex items-center gap-x-5 pr-5">
         {" "}

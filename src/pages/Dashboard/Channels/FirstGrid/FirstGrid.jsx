@@ -1,7 +1,7 @@
 /** @format */
 
-import { useContext, useState } from "react";
-import { UserContext } from "../../../../contexts/Context";
+import { useContext, useEffect, useState } from "react";
+import { ChannelContext, UserContext } from "../../../../contexts/Context";
 // import { getInitials } from "../../../../utils/dashboardUtils";
 
 export default function FirstGrid({
@@ -14,6 +14,8 @@ export default function FirstGrid({
   const [active_whatsapp, setActiveWhatsapp] = useState("All_whatsapp");
 
   const { userDetails } = useContext(UserContext);
+  const { activeChannel } = useContext(ChannelContext);
+  const whatsapp = activeChannel.filter((data) => data.channel === "whatsapp");
 
   const conversationsToDisplay = filteredConversations
     .filter((conversation) => {
@@ -35,10 +37,26 @@ export default function FirstGrid({
       }
 
       return true;
+    })
+    .filter((conversation) => {
+      const whatsappData = whatsapp.find(
+        (channel) => channel.id === active_whatsapp,
+      );
+
+      if (whatsappData) {
+        return (
+          String(conversation.whatsappPhoneNumberId) ===
+          String(whatsappData.phoneNumberId)
+        );
+      }
+
+      return true;
     });
 
-  // console.log(conversationsToDisplay);
-
+  useEffect(() => {
+    console.log(conversationsToDisplay);
+    // console.log(filteredConversations);
+  }, []);
   return (
     <div className="border border-light-grey">
       <div className="flex flex-col gap-y-3.5 p-4 px-6 ">
@@ -53,9 +71,9 @@ export default function FirstGrid({
 
         {/*Multiple Whatsapp numbers */}
         {type === "whatsapp" && (
-          <div className="flex items-center gap-x-2 mt-2">
+          <div className="flex items-center gap-x-2 mt-2 flex-wrap gap-y-2">
             <span
-              className={`py-1.5 px-1.5 text-center  rounded-sm text-[8px] font-medium cursor-pointer w-full
+              className={`py-1.5 px-1.5 text-center w-fit  rounded-sm text-[8px] font-medium cursor-pointer
                 ${
                   active_whatsapp === "All_whatsapp"
                     ? "bg-pink text-bg "
@@ -65,39 +83,19 @@ export default function FirstGrid({
             >
               All Whatsapp Numbers
             </span>
-            <span
-              className={`py-1.5 px-1.5 text-center  rounded-sm text-[8px] font-medium cursor-pointer
+            {whatsapp.map((data, index) => (
+              <span
+                className={`py-1.5 px-1.5 text-center w-fit  rounded-sm text-[8px] font-medium cursor-pointer
                 ${
-                  active_whatsapp === "whatsapp_1"
+                  active_whatsapp === data.id
                     ? "bg-pink text-bg "
                     : " text-grey border border-light-grey "
                 }`}
-              onClick={() => setActiveWhatsapp("whatsapp_1")}
-            >
-              Whatsapp 1
-            </span>
-            <span
-              className={`py-1.5 px-1.5 text-center rounded-sm text-[8px] font-medium cursor-pointer
-                ${
-                  active_whatsapp === "whatsapp_2"
-                    ? "bg-pink text-bg "
-                    : " text-grey border border-light-grey "
-                }`}
-              onClick={() => setActiveWhatsapp("whatsapp_2")}
-            >
-              Whatsapp 2
-            </span>
-            <span
-              className={`py-1.5 px-1.5 text-center rounded-sm text-[8px] font-medium cursor-pointer
-                ${
-                  active_whatsapp === "whatsapp_3"
-                    ? "bg-pink text-bg "
-                    : " text-grey border border-light-grey "
-                }`}
-              onClick={() => setActiveWhatsapp("whatsapp_3")}
-            >
-              Whatsapp 3
-            </span>
+                onClick={() => setActiveWhatsapp(data.id)}
+              >
+                {data.phoneNumberId}
+              </span>
+            ))}
           </div>
         )}
 

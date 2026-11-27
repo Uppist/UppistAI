@@ -1,6 +1,7 @@
 /** @format */
 
 import { useContext, useEffect, useRef, useState } from "react";
+import { CreateUserContext } from "../../../../contexts/Context";
 import bot from "../../../../assets/Dashboard/settings/agent/bot.svg";
 import pause from "../../../../assets/Dashboard/settings/agent/pause.svg";
 import resume from "../../../../assets/Dashboard/settings/agent/resume.svg";
@@ -13,7 +14,15 @@ export default function AgentContainer() {
   const [editingAgent, setEditingAgent] = useState(null);
   const menuRef = useRef(null);
   const { getAgents, setGetAgents } = useContext(CreateAgentContext);
+  const { getUsers, setGetUsers } = useContext(CreateUserContext);
 
+
+  const getDetails = getUsers && getAgents;
+
+  
+  // console.log(getDetails)
+
+// console.log(getUsers)
   // console.log("getAgents", getAgents);
   function handleDropdown(id) {
     setActiveDropdown((prevId) => (prevId === id ? null : id));
@@ -128,14 +137,14 @@ export default function AgentContainer() {
       className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-10"
       ref={menuRef}
     >
-      {getAgents.length === 0 && (
+      {(getAgents.length || getUsers.length) === 0 && (
         <div className="col-span-full flex items-center justify-center">
           <p className="text-grey text-sm">
             Click Create Agent to add a new agent.
           </p>
         </div>
       )}
-      {getAgents.map((agent, index) => (
+      {(getAgents || getUsers).map((agent, index) => (
         <div
           key={index}
           ref={menuRef}
@@ -145,14 +154,15 @@ export default function AgentContainer() {
             <div className="flex items-center justify-between" key={index}>
               <div className="flex items-center gap-x-3">
                 <div className="bg-pink p-2 rounded-lg">
-                  <img src={bot} alt="" />
+                  {agent === "role" ? (""):(                  <img src={bot} alt="" />
+)}
                 </div>
                 <div className="flex flex-col gap-y-0.5">
                   <h3 className="text-sm text-black 2xl:text-2xl font-semibold">
                     {agent.name}
                   </h3>
                   <span className="text-grey text-[10px] 2xl:text-[16px]">
-                    {agent.tone}
+                    {agent.tone.slice(0,35)}
                   </span>
                 </div>
               </div>

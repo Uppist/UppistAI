@@ -38,7 +38,6 @@ body::-webkit-scrollbar {
   display: none;
 }
 
-
 @keyframes fade-up {
   from {
     opacity: 0;
@@ -151,8 +150,12 @@ body::-webkit-scrollbar {
   color: var(--color-white) !important;
 }
 
-.Toastify__progress-bar,
-.Toastify__progress-bar--success,
+.Toastify__progress-bar {
+  opacity: 0 !important;
+  color: hsla(34, 100%, 50%, 1);
+  background-color: hsla(34, 100%, 50%, 1);
+}
+
 .Toastify__toast-icon {
   display: none !important;
 }

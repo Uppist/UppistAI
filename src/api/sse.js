@@ -3,6 +3,7 @@
 // src/api/sse.js
 
 import { fetchEventSource } from "@microsoft/fetch-event-source";
+import { expireSession, isExpiredSessionError } from "./axios";
 
 let abortController = null;
 
@@ -36,6 +37,17 @@ export function connectSSE({
       async onopen(response) {
         if (response.ok) {
           console.log("SSE Connected");
+          return;
+        }
+
+        const responseBody = await response.clone().text();
+        if (
+          isExpiredSessionError({
+            response: { status: response.status, data: responseBody },
+          })
+        ) {
+          expireSession();
+          abortController?.abort();
           return;
         }
 
@@ -81,14 +93,12 @@ export function connectSSE({
       },
 
       onerror(error) {
-        console.error(error);
-        onError?.(error);
-
-        // Throw so fetch-event-source reconnects automatically
         throw error;
       },
     },
-  );
+  ).catch((error) => {
+    if (error.name !== "AbortError") onError?.(error);
+  });
 }
 
 export function disconnectSSE() {

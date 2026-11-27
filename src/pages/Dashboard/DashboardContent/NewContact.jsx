@@ -1,6 +1,21 @@
+import { useContext } from "react";
 import { Link } from "react-router-dom";
-
+import { ContactContext } from "../../../contexts/Context";
+import { getInitials } from "../../../utils/dashboardUtils";
+import { formatTime } from "../../../utils/Time";
 export default function NewContact() {
+  const { contacts } = useContext(ContactContext);
+  const recentContacts = (Array.isArray(contacts) ? [...contacts] : [])
+    .sort((a, b) => {
+      const aCreatedAt = new Date(a.createdAt).getTime();
+      const bCreatedAt = new Date(b.createdAt).getTime();
+      return (
+        (Number.isFinite(bCreatedAt) ? bCreatedAt : 0) -
+        (Number.isFinite(aCreatedAt) ? aCreatedAt : 0)
+      );
+    })
+    .slice(0, 5);
+
   return (
     <div className="border border-light-grey rounded-2xl p-4 flex flex-col gap-y-9 h-fit">
       <div className="flex items-center justify-between">
@@ -33,37 +48,51 @@ export default function NewContact() {
       </div>
 
       <div className="flex flex-col gap-y-5">
-        <div className="border-b border-b-light-grey flex items-center justify-between pb-2.5">
-          <div className="flex items-center gap-x-2.5">
-            {/*Initials */}
-            <div className="w-9 h-9 rounded-full bg-border2 flex items-center justify-center text-xs font-bold text-black">
-              <span>NW</span>
-            </div>
+        {recentContacts.map((contact, index) => {
+          const name = contact.name || contact.identifier || "Unknown contact";
+          const interactions =
+            (Number(contact.aiInteractionCount) || 0) +
+            (Number(contact.agentInteractionCount) || 0);
 
-            <div>
-              <div className="flex items-center gap-x-2">
-                {/*Name */}
-                <span className="text-sm font-medium text-blacks">
-                  Nora Williams
-                </span>
-                {/*channel */}
-                <div className="border border-light-grey px-1.5 py-1 flex items-center rounded-sm">
-                  <span className="text-[8px] font-medium text-light-black">
-                    whatsapp
+          return (
+            <div
+              key={contact.id || `${name}-${index}`}
+              className="border-b border-b-light-grey flex items-center justify-between pb-2.5"
+            >
+              <div className="flex items-center gap-x-2.5">
+                <div className="w-9 h-9 rounded-full bg-border2 flex items-center justify-center text-xs font-bold text-black">
+                  <span>{getInitials(name)}</span>
+                </div>
+
+                <div>
+                  <div className="flex items-center gap-x-2">
+                    <span className="text-sm font-medium text-blacks">
+                      {name}
+                    </span>
+                    <div className="border border-light-grey px-1.5 py-1 flex items-center rounded-sm">
+                      <span className="text-[8px] font-medium text-light-black capitalize">
+                        {contact.channel || "—"}
+                      </span>
+                    </div>
+                  </div>
+                  <span className="text-xs font-normal text-grey">
+                    {interactions}{" "}
+                    {interactions === 1 ? "Interaction" : "Interactions"}
                   </span>
                 </div>
               </div>
-              <span className="text-xs font-normal text-grey">
-                29 Interactions{" "}
-              </span>
-            </div>
-          </div>
 
-          {/*Time and agent handling */}
-          <div className="flex flex-col gap-y-2.5 items-end">
-            <span className="text-[10px] font-light text-grey">10m</span>
-          </div>
-        </div>
+              <div className="flex flex-col gap-y-2.5 items-end">
+                <span className="text-[10px] font-light text-grey">
+                  {contact.createdAt &&
+                  Number.isFinite(new Date(contact.createdAt).getTime())
+                    ? formatTime(contact.createdAt)
+                    : ""}
+                </span>
+              </div>
+            </div>
+          );
+        })}
       </div>
     </div>
   );

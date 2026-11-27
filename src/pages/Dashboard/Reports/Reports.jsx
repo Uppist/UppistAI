@@ -15,7 +15,7 @@ import confidence from "../../../assets/Dashboard/intelligence/agent/confidence.
 import negative from "../../../assets/Dashboard/intelligence/customer/negative.svg";
 import low from "../../../assets/Dashboard/intelligence/customer/low.svg";
 import { useContext } from "react";
-import { ReportContext } from "../../../contexts/Context";
+import { IntelligenceContext, ReportContext } from "../../../contexts/Context";
 import { useNavigate, useSearchParams } from "react-router-dom";
 import Health from "./Health/Health";
 import CustomerSatisfaction from "./CustomerSatisfaction/CustomerSatisfaction";
@@ -44,24 +44,46 @@ export default function Reports() {
     liveAgentResolved,
     contacts,
   } = useContext(ReportContext);
+
+  const {
+    operationalHealth,
+    costRoi,
+    aiAgentPerformance,
+    customerSatisfaction,
+  } = useContext(IntelligenceContext);
+  let kpis = {};
+
+  if (active === "health") {
+    kpis = operationalHealth?.kpis ?? {};
+  } else if (active === "customer_satisfaction") {
+    kpis = customerSatisfaction?.kpis ?? {};
+  } else if (active === "performance") {
+    kpis = aiAgentPerformance?.kpis ?? {};
+  } else if (active === "cost_roi") {
+    kpis = costRoi ?? {};
+  }
+
+  // console.log(kpis);
+  console.log(aiAgentPerformance.kpis);
+
   const list = [
     {
       svg: activeimg,
       text: "Total conversations",
-      number: safeMetricValue(totalConversations.value),
+      number: safeMetricValue(kpis.totalConversations?.value),
       increase: `↑ ${safeMetricValue(totalConversations.percentChange)}% vs last week`,
     },
     {
       svg: ai,
       text: "Closed tickets",
-      number: `${safeMetricValue(liveAgentResolved.percent)}%`,
-      increase: `↑ ${safeMetricValue(liveAgentResolved.percentChange)}% vs last week`,
+      number: `${safeMetricValue(kpis.closedTickets?.value)}`,
+      increase: `↑ ${safeMetricValue(kpis.closedTickets?.percentChange)}% vs last week`,
     },
     {
       svg: ai,
       text: "Resolved by AI",
-      number: `${safeMetricValue(resolved.percent)}%`,
-      increase: `↑ ${safeMetricValue(resolved.percentChange)}% vs last week`,
+      number: `${safeMetricValue(kpis.percentResolvedByAi?.value)}%`,
+      increase: `↑ ${safeMetricValue(kpis.percentResolvedByAi?.percentChange)}% vs last week`,
     },
     {
       svg: score,
@@ -72,14 +94,14 @@ export default function Reports() {
     {
       svg: time,
       text: "Avg. resolution time",
-      number: `${responseTime.seconds}s`,
-      increase: `↑ faster by ${safeMetricValue.deltaSeconds}s`,
+      number: `${safeMetricValue(kpis.averageResolutionTime?.seconds)}s`,
+      increase: `↑ faster by ${safeMetricValue(kpis.averageResolutionTime?.deltaSeconds)}s`,
     },
     {
       svg: contact,
       text: "New contacts",
-      number: safeMetricValue(contacts.value),
-      increase: `↑ ${safeMetricValue(contacts.percentChange)}% vs last week`,
+      number: safeMetricValue(kpis.totalNumberOfNewContacts?.value),
+      increase: `↑ ${safeMetricValue(kpis.totalNumberOfNewContacts?.percentChange)}% vs last week`,
     },
   ];
 
@@ -87,20 +109,20 @@ export default function Reports() {
     {
       svg: score,
       text: "Overall CSAT",
-      number: `${safeMetricValue(Csat.value)}/${safeMetricValue(Csat.scale)}`,
-      increase: `↑ ${safeMetricValue(Csat.delta)}% vs last week`,
+      number: `${safeMetricValue(kpis.avgCsat?.value)}/${safeMetricValue(kpis.avgCsat?.scale)}`,
+      increase: `↑ ${safeMetricValue(kpis.avgCsat?.delta)}% vs last week`,
     },
     {
       svg: confidence,
       text: "Positive Sentiment",
-      number: `${safeMetricValue(liveAgentResolved.percent)}%`,
-      increase: `↑ ${safeMetricValue(totalConversations.percentChange)}% vs last week`,
+      // number: `${safeMetricValue(liveAgentResolved.percent)}%`,
+      // increase: `↑ ${safeMetricValue(totalConversations.percentChange)}% vs last week`,
     },
     {
       svg: negative,
       text: "Neutral Sentiment",
-      number: `${safeMetricValue(liveAgentResolved.percent)}%`,
-      increase: `↑ ${safeMetricValue(liveAgentResolved.percentChange)}% vs last week`,
+      // number: `${safeMetricValue(liveAgentResolved.percent)}%`,
+      // increase: `↑ ${safeMetricValue(liveAgentResolved.percentChange)}% vs last week`,
     },
     {
       svg: low,
@@ -169,14 +191,14 @@ export default function Reports() {
 
   return (
     <div className="flex flex-col  gap-y-10 pl-6 mt-5 lg:h-140 2xl:h-190 overflow-scroll no-scrollbar w-auto pr-6">
-      <div className="flex items-center justify-between">
+      <div className="flex items-center gap-7 justify-between">
         <div className="p-1 border border-light-grey rounded-xl w-fit flex items-center gap-x-3 pr-5">
           {" "}
           <span
             className={
               active === "health"
-                ? "cursor-pointer bg-pink border text-bg border-pink px-3 py-1.5 rounded-lg"
-                : "cursor-pointer text-black font-normal px-3 py-1.5"
+                ? "cursor-pointer text-sm bg-pink border text-bg border-pink px-3 py-1.5 rounded-lg"
+                : "cursor-pointer text-sm text-black font-normal px-3 py-1.5"
             }
             onClick={() => navigate("/intelligence")}
           >
@@ -185,8 +207,8 @@ export default function Reports() {
           <span
             className={
               active === "customer_satisfaction"
-                ? "cursor-pointer bg-pink border text-bg border-pink px-3 py-1.5 rounded-lg"
-                : "cursor-pointer text-black font-normal px-3 py-1.5"
+                ? "cursor-pointer text-sm bg-pink border text-bg border-pink px-3 py-1.5 rounded-lg"
+                : "cursor-pointer text-sm text-black font-normal px-3 py-1.5"
             }
             onClick={() => navigate("/intelligence?type=customer_satisfaction")}
           >
@@ -195,8 +217,8 @@ export default function Reports() {
           <span
             className={
               active === "performance"
-                ? "cursor-pointer bg-pink border text-bg border-pink px-3 py-1.5 rounded-lg"
-                : "cursor-pointer text-black font-normal px-3 py-1.5"
+                ? "cursor-pointer text-sm bg-pink border text-bg border-pink px-3 py-1.5 rounded-lg"
+                : "cursor-pointer text-sm text-black font-normal px-3 py-1.5"
             }
             onClick={() => navigate("/intelligence?type=performance")}
           >
@@ -205,8 +227,8 @@ export default function Reports() {
           <span
             className={
               active === "cost_roi"
-                ? "cursor-pointer bg-pink border text-bg border-pink px-3 py-1.5 rounded-lg"
-                : "cursor-pointer text-black font-normal px-3 py-1.5"
+                ? "cursor-pointer text-sm bg-pink border text-bg border-pink px-3 py-1.5 rounded-lg"
+                : "cursor-pointer text-sm text-black font-normal px-3 py-1.5"
             }
             onClick={() => navigate("/intelligence?type=cost_roi")}
           >

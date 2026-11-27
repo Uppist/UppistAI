@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { ContactContext } from "./Context";
 import api from "../api/axios";
-import { useNavigate } from "react-router-dom";
+import { toast } from "react-toastify";
 
 export default function ContactProvider({ children }) {
   const [contacts, setContacts] = useState([]);
@@ -12,29 +12,22 @@ export default function ContactProvider({ children }) {
     Boolean(localStorage.getItem("Token")),
   );
 
-  const navigate = useNavigate();
-
-  function getContactDetail(id) {
+  async function getContactDetail(id) {
     const token = localStorage.getItem("Token");
     const headers = { Authorization: `Bearer ${token}` };
 
-    return api
-      .get(`/dashboard/contacts/${id}`, { headers })
-      .then((res) => {
-        // const detail = res.data.conversations || res.data;
-        // console.log(res.data);
-        setContactDetail(res.data);
-        return res.data;
-      })
-      .catch((err) => {
-        // console.log(err.response?.data || err.message);
-        if (err.response?.status === 401) {
-          localStorage.removeItem("Token");
-          window.dispatchEvent(new Event("auth:token-removed"));
-          navigate("/signin");
-        }
-        throw err;
-      });
+    try {
+      const res = await api.get(`/dashboard/contacts/${id}`, { headers });
+      setContactDetail(res.data);
+      return res.data;
+    } catch (err) {
+      if (err.response?.status !== 401 && localStorage.getItem("Token")) {
+        toast.error("Failed to load contact details.", {
+          toastId: "contact-details-error",
+        });
+      }
+      throw err;
+    }
   }
 
   //
@@ -65,12 +58,13 @@ export default function ContactProvider({ children }) {
         setContacts(res.data.contacts || []);
       })
       .catch((err) => {
-        console.log(err.response?.data || err.message);
-        if (err.response?.data || err.message === "Token expired") {
-          navigate("/signin");
+        if (err.response?.status !== 401 && localStorage.getItem("Token")) {
+          toast.error("Failed to load contacts.", {
+            toastId: "contacts-error",
+          });
         }
       });
-  }, [isAuthenticated, navigate]);
+  }, [isAuthenticated]);
   return (
     <ContactContext.Provider
       value={{

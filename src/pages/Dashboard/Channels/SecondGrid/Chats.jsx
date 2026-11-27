@@ -5,9 +5,10 @@ import ReactMarkdown from "react-markdown";
 import dayjs from "dayjs";
 import { useContext } from "react";
 import { UserContext } from "../../../../contexts/Context";
+import React, { useEffect, useRef } from 'react';
 
 export default function Chats({ eachConversations, assignedUserId }) {
-  console.log(eachConversations, "eachConversations");
+  // console.log(eachConversations, "eachConversations");
 
   const getDateLabel = (date) => {
     const messageDate = dayjs(date);
@@ -23,9 +24,21 @@ export default function Chats({ eachConversations, assignedUserId }) {
     return messageDate.format("dddd, MMMM D, YYYY");
   };
 
+   const chatContainerRef = useRef(null);
+
+  useEffect(() => {
+    // Automatically scrolls the container to the absolute bottom
+    if (chatContainerRef.current) {
+      chatContainerRef.current.scrollTop = chatContainerRef.current.scrollHeight;
+    }
+  }, [assignedUserId]); // Triggers when changing chats OR receiving new messages
+
+
   const { userDetails } = useContext(UserContext);
   return (
-    <div className="p-4 px-6 flex flex-col gap-y-2 pb-10 overflow-scroll no-scrollbar">
+    <div className="p-4 px-6 flex flex-col gap-y-2 pb-10 overflow-scroll no-scrollbar"       
+    ref={chatContainerRef} 
+>
       {eachConversations?.map((conversation, index) => {
         const isAgentMessage = conversation?.role === "agent";
 

@@ -32,12 +32,8 @@ export default function Whatsapp({ onClose, onConnect, Success }) {
       .then(async (res) => {
         // console.log(res.data);
         await fetchChannelData();
-        onConnect();
+        Success();
         setIsClick(false);
-
-        setTimeout(() => {
-          Success();
-        }, 1500);
       })
       .catch((err) => {
         console.log(err);
@@ -50,9 +46,38 @@ export default function Whatsapp({ onClose, onConnect, Success }) {
 
   const isNumber = number.number && number.business && number.token;
   return (
-    <div className="flex flex-col gap-y-5">
+    <div className="flex flex-col gap-y-5 overflow-scroll no-scrollbar h-90">
       {" "}
       <div className="flex items-baseline flex-col gap-y-2 px-8">
+        {/*Business name */}
+        <div className="w-full flex flex-col gap-y-2 items-baseline">
+          <label htmlFor="" className="text-sm font-bold text-black">
+            Whatsapp Business Name
+          </label>
+          <input
+            type="text"
+            className="border border-light-grey w-full rounded-lg p-2.5 flex items-center outline-none bg-transparent text-sm font-normal text-black ml-1"
+            // name="number"
+            // value={number.number}
+            onChange={handleClick}
+            id=""
+          />
+        </div>
+
+        {/*Business number */}
+        <div className="w-full flex flex-col gap-y-2 items-baseline">
+          <label htmlFor="" className="text-sm font-bold text-black">
+            Whatsapp Business Number
+          </label>
+          <input
+            type="text"
+            className="border border-light-grey w-full rounded-lg p-2.5 flex items-center outline-none bg-transparent text-sm font-normal text-black ml-1"
+            // name="number"
+            // value={number.number}
+            onChange={handleClick}
+            id=""
+          />
+        </div>
         {/*Number ID */}
         <div className="w-full flex flex-col gap-y-2 items-baseline">
           <label htmlFor="" className="text-sm font-bold text-black">

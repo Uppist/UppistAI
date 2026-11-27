@@ -37,7 +37,7 @@ export default function RecentConversation() {
                     <div className="flex items-center gap-x-2">
                       {/*Name */}
                       <span className="text-sm font-medium text-blacks">
-                        {data.name || data.identifier}
+                        {data.name || data.identifier || data.contactIdentifier}
                       </span>
                       {/*channel */}
                       <div className="border border-light-grey px-1.5 py-1 flex items-center rounded-sm">

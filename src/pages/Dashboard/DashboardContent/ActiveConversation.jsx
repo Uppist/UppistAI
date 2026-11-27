@@ -26,15 +26,25 @@ const BorderLinearProgress = styled(LinearProgress)(({ theme }) => ({
   },
 }));
 
-export default function ActiveConversation() {
+export default function ActiveConversation({ conversation_volume }) {
   const { activeChannels } = useContext(DashboardContext);
 
   const location = useLocation();
   const path = location.pathname === "/intelligence";
   // console.log(activeChannels);
+  const volumeData = location.pathname.includes("/intelligence")
+    ? conversation_volume
+    : activeChannels;
+  const volume = Array.isArray(volumeData) ? volumeData : [];
+  const maxValue = volume.reduce((max, item) => {
+    const count = Number(item.count);
+    return Number.isFinite(count) ? Math.max(max, count) : max;
+  }, 0);
+
+  console.log(volume);
   return (
     <>
-      {activeChannels.length > 0 && (
+      {volume.length > 0 && (
         <div className="border border-light-grey h-fit rounded-2xl p-4 flex flex-col gap-y-9 ">
           {/*Text */}
           <div className="mt-2">
@@ -48,10 +58,12 @@ export default function ActiveConversation() {
             </span>
           </div>{" "}
           <div className="flex flex-col gap-y-6">
-            {activeChannels.map((data, index) => {
-              const maxValue = Math.max(
-                ...activeChannels.map((item) => Number(item.count)),
-              );
+            {volume.map((data, index) => {
+              const count = Number(data.count);
+              const value =
+                maxValue > 0 && Number.isFinite(count)
+                  ? (Math.max(0, count) / maxValue) * 100
+                  : 0;
               return (
                 <div className="flex flex-col gap-y-1.5" key={index}>
                   <div className="flex items-center justify-between text-grey text-sm">
@@ -60,7 +72,7 @@ export default function ActiveConversation() {
                   </div>
                   <BorderLinearProgress
                     variant="determinate"
-                    value={(Number(data.count) / maxValue) * 100}
+                    value={Math.min(value, 100)}
                     aria-label="Export data"
                   />
                 </div>

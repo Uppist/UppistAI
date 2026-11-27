@@ -27,8 +27,6 @@ export default function Content() {
   const { conversations, resolved, responseTime, onlineAgent, Csat } =
     useContext(DashboardContext);
 
-  // console.log(Csat);
-  // console.log(conversations.deltaLastHour);
   const list = [
     {
       svg: active,
@@ -72,50 +70,50 @@ export default function Content() {
       {(userDetails?.user?.role === "owner" ||
         userDetails?.user?.role === "admin") && (
         <>
-          {/*If onboarding is not completed */}
-          {shouldShowOnboardingBanner ? (
-            <div className="flex flex-col gap-y-5 items-end bg-pink border border-bg p-8 w-full  rounded-2xl">
-              {/*Cancel */}
-              <svg
-                className="cursor-pointer flex"
-                onClick={() => setIsVisible(false)}
-                width="12"
-                height="12"
-                viewBox="0 0 12 12"
-                fill="none"
-                xmlns="http://www.w3.org/2000/svg"
-              >
-                <path
-                  d="M0.75 11.236L5.993 5.993L11.236 11.236M11.236 0.75L5.992 5.993L0.75 0.75"
-                  stroke="#2B2B2B"
-                  strokeWidth="1.5"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                />
-              </svg>
-              {/*Content */}
-              <div className="flex w-full justify-between ">
-                <div className="flex flex-col gap-y-2">
-                  <h3 className="text-base font-semibold text-black">
-                    You're almost ready to go
-                  </h3>
-                  <span className="text-base font-normal text-black">
-                    Some setup steps are still incomplete. Complete your
-                    onboarding to unlock the full experience and ensure
-                    everything works correctly.
-                  </span>
-                </div>
-                <button
-                  className="bg-bg rounded-lg py-1 px-2 text-sm font-semibold text-white cursor-pointer hover:opacity-50"
-                  onClick={() => navigate("/integrations")}
-                >
-                  Continue Setup
-                </button>
-              </div>
-            </div>
-          ) : (
-            ""
-          )}
+          {/* If onboarding is not completed */}
+          {/* {shouldShowOnboardingBanner ? ( */}
+            {/* // <div className="flex flex-col gap-y-5 items-end bg-pink border border-bg p-8 w-full  rounded-2xl"> */}
+               {/*Cancel */}
+               {/* <svg
+            //     className="cursor-pointer flex"
+            //     onClick={() => setIsVisible(false)}
+            //     width="12"
+            //     height="12"
+            //     viewBox="0 0 12 12"
+            //     fill="none"
+            //     xmlns="http://www.w3.org/2000/svg"
+            //   >
+            //     <path
+            //       d="M0.75 11.236L5.993 5.993L11.236 11.236M11.236 0.75L5.992 5.993L0.75 0.75"
+            //       stroke="#2B2B2B"
+            //       strokeWidth="1.5"
+            //       strokeLinecap="round"
+            //       strokeLinejoin="round"
+            //     />
+            //   </svg> */}
+             {/*Content */}
+             {/* <div className="flex w-full justify-between ">
+            //     <div className="flex flex-col gap-y-2">
+            //       <h3 className="text-base font-semibold text-black">
+            //         You're almost ready to go
+            //       </h3>
+            //       <span className="text-base font-normal text-black">
+            //         Some setup steps are still incomplete. Complete your
+            //         onboarding to unlock the full experience and ensure
+            //         everything works correctly.
+            //       </span>
+            //     </div>
+            //     <button
+            //       className="bg-bg rounded-lg py-1 px-2 text-sm font-semibold text-white cursor-pointer hover:opacity-50"
+            //       onClick={() => navigate("/integrations")}
+            //     >
+            //       Continue Setup
+            //     </button>
+            //   </div> */}
+            {/* // </div> */}
+          {/* // ) : ( */}
+            {/* // "" */}
+          {/* // )} */}
 
           {/*first container */}
           <div className="grid grid-cols-5 gap-x-10 w-full">

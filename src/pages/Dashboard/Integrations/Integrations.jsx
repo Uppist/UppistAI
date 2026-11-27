@@ -19,7 +19,7 @@ export default function Integrations() {
   // const [isActive, setIsActive] = useState(false);
   return (
     <div className='flex flex-col gap-y-5 p-6 pr-6'>
-      {/*If onboarding is not complete */}
+      {/* If onboarding is not complete
       {userDetails?.tenant?.onboardingCompleted === false && (
         <div className='flex items-center gap-x-10'>
           <div className='flex items-center gap-x-4'>
@@ -42,7 +42,7 @@ export default function Integrations() {
             </span>
           </div>
         </div>
-      )}
+      )} */}
 
       <div className='flex items-center justify-between'>
         {/*All, Channel, CRM */}

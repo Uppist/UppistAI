@@ -9,6 +9,13 @@ export default function Logo1({ role, isSocials, setIsSocials }) {
   const { activeChannel } = useContext(ChannelContext);
 
   // console.log(activeChannel);
+  const uniqueChannels = activeChannel.filter(
+    (item, index, self) =>
+      index ===
+      self.findIndex(
+        (t) => t.channel.toLowerCase() === item.channel.toLowerCase(),
+      ),
+  );
 
   function handleSocials() {
     setIsSocials(!isSocials);
@@ -108,7 +115,7 @@ export default function Logo1({ role, isSocials, setIsSocials }) {
             />{" "}
             <Socials
               setIsSocials={setIsSocials}
-              activeChannel={activeChannel}
+              activeChannel={uniqueChannels}
             />
           </>
         )}

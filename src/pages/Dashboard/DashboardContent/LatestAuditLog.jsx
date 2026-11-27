@@ -1,6 +1,22 @@
 import { Link } from "react-router-dom";
-
+import { useContext } from "react";
+import { AuditContext } from "../../../contexts/Context";
+import { getInitials } from "../../../utils/dashboardUtils";
+import { formatTime } from "../../../utils/Time";
 export default function LatestAuditLog() {
+  const { auditLog } = useContext(AuditContext);
+  const recentAudit = (Array.isArray(auditLog) ? [...auditLog] : [])
+    .sort((a, b) => {
+      const aCreatedAt = new Date(a.createdAt).getTime();
+      const bCreatedAt = new Date(b.createdAt).getTime();
+      return (
+        (Number.isFinite(bCreatedAt) ? bCreatedAt : 0) -
+        (Number.isFinite(aCreatedAt) ? aCreatedAt : 0)
+      );
+    })
+    .slice(0, 5);
+
+  // console.log(auditLog)
   return (
     <div className="border border-light-grey rounded-2xl p-4 flex flex-col gap-y-9 h-fit">
       <div className="flex items-center justify-between">
@@ -32,37 +48,54 @@ export default function LatestAuditLog() {
       </div>
 
       <div className="flex flex-col gap-y-5">
-        <div className="border-b border-b-light-grey flex items-center justify-between pb-2.5">
-          <div className="flex items-center gap-x-2.5">
-            {/*Initials */}
-            <div className="w-9 h-9 rounded-full bg-border2 flex items-center justify-center text-xs font-bold text-black">
-              <span>NW</span>
-            </div>
+        {recentAudit.map((audit, index) => {
+          const name = audit.user.name || audit.identifier || "Unknown contact";
+          const interactions =
+            (Number(audit.aiInteractionCount) || 0) +
+            (Number(audit.agentInteractionCount) || 0);
 
-            <div>
-              <div className="flex items-center gap-x-2">
-                {/*Name */}
-                <span className="text-sm font-medium text-blacks">
-                  Nora Williams
-                </span>
-                {/*channel */}
-                <div className="border border-light-grey px-1.5 py-1 flex items-center rounded-sm">
-                  <span className="text-[8px] font-medium text-light-black">
-                    Live Agent
+          return (
+            <div
+              key={audit.id || `${name}-${index}`}
+              className="border-b border-b-light-grey flex items-center justify-between pb-2.5"
+            >
+              <div className="flex items-center gap-x-2.5">
+                <div className="w-9 h-9 rounded-full bg-border2 flex items-center justify-center text-xs font-bold text-black">
+                  <span>{getInitials(name)}</span>
+                </div>
+
+                <div>
+                  <div className="flex items-center gap-x-2">
+                    <span className="text-sm font-medium text-blacks">
+                      {name}
+                    </span>
+                    {audit.channel === null ? (
+                      ""
+                    ) : (
+                      <div className="border border-light-grey px-1.5 py-1 flex items-center rounded-sm">
+                        <span className="text-[8px] font-medium text-light-black capitalize">
+                          {audit.channel || "—"}
+                        </span>
+                      </div>
+                    )}
+                  </div>
+                  <span className="text-xs font-normal text-grey">
+                    {audit.actionLabel}
                   </span>
                 </div>
               </div>
-              <span className="text-xs font-normal text-grey">
-                Resolved Conversation
-              </span>
-            </div>
-          </div>
 
-          {/*Time and agent handling */}
-          <div className="flex flex-col gap-y-2.5 items-end">
-            <span className="text-[10px] font-light text-grey">10m</span>
-          </div>
-        </div>
+              <div className="flex flex-col gap-y-2.5 items-end">
+                <span className="text-[10px] font-light text-grey">
+                  {audit.createdAt &&
+                  Number.isFinite(new Date(audit.createdAt).getTime())
+                    ? formatTime(audit.createdAt)
+                    : ""}
+                </span>
+              </div>
+            </div>
+          );
+        })}
       </div>
     </div>
   );

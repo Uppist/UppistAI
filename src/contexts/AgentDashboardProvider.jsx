@@ -1,6 +1,7 @@
 import React, { useEffect, useState, useCallback } from "react";
 import api from "../api/axios";
 import { AgentDashboardContext } from "./Context";
+import { toast } from "react-toastify";
 
 export default function AgentDashboardProvider({ children }) {
   const [conversations, setConversations] = useState(0);
@@ -29,8 +30,12 @@ export default function AgentDashboardProvider({ children }) {
       setCsat(res.data.kpis.avgCsat);
       setTicketClosed(res.data.kpis.totalNumberOfTicketsClosed);
       setRecentConversation(res.data.recentConversations);
-    } catch (error) {
-      console.error("Failed to fetch dashboard stats:", error);
+    } catch {
+      if (localStorage.getItem("Token")) {
+        toast.error("Failed to fetch dashboard stats.", {
+          toastId: "agent-dashboard-stats-error",
+        });
+      }
     }
   }, []);
 

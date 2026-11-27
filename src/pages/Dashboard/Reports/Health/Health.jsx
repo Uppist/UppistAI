@@ -1,9 +1,19 @@
+import { useContext } from "react";
 import ActiveConversation from "../../DashboardContent/ActiveConversation";
 import TopIntent from "../../DashboardContent/TopIntent";
 import PeakHours from "./PeakHours";
 import Performance from "./Performance";
+import { IntelligenceContext } from "../../../../contexts/Context";
 
 export default function Health({ list }) {
+  const { operationalHealth } = useContext(IntelligenceContext);
+
+  console.log(operationalHealth);
+
+  const performance = operationalHealth?.channelPerformance;
+  const topIntent = operationalHealth?.topIntentTags;
+  const conversation_volume = operationalHealth?.conversationVolumeByChannel;
+
   return (
     <div className="flex flex-col  gap-y-10 mt-2 ">
       {/*first container */}
@@ -29,15 +39,15 @@ export default function Health({ list }) {
 
       {/*Second container */}
       <div className="grid grid-cols-2 gap-x-10">
-        <ActiveConversation />
+        <ActiveConversation conversation_volume={conversation_volume} />
         <PeakHours />
       </div>
 
       {/*third */}
       <div className="grid grid-cols-[70%_30%] gap-5 pr-5">
-        <Performance />
+        <Performance performance={performance} />
 
-        <TopIntent />
+        <TopIntent topIntentHealth={topIntent} />
       </div>
     </div>
   );

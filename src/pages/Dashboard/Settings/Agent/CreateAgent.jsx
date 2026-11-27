@@ -94,12 +94,12 @@ export default function CreateAgent({ onClose, agent = null }) {
             item.id === agent.id ? { ...item, ...savedAgent } : item,
           ),
         );
-        toast.success("Agent updated successfully!", { autoClose: 2000 });
+        toast.success("Agent updated successfully!");
       } else {
         setGetAgents((getAgents) => {
           return [...getAgents, savedAgent];
         });
-        toast.success("Agent created successfully!", { autoClose: 2000 });
+        toast.success("Agent created successfully!");
       }
       onClose();
     } catch (err) {
@@ -114,94 +114,94 @@ export default function CreateAgent({ onClose, agent = null }) {
     }
   }
   return (
-    <div className='dropdown'>
-      <div className='overlay' onClick={onClose}></div>
+    <div className="dropdown">
+      <div className="overlay" onClick={onClose}></div>
 
       {/*Agent Container */}
-      <div className='absolute flex flex-col gap-y-4  bg-white rounded-lg p-4 items-end justify-center'>
+      <div className="absolute flex flex-col gap-y-4  bg-white rounded-lg p-4 items-end justify-center">
         <svg
-          className='cursor-pointer flex'
+          className="cursor-pointer flex"
           onClick={onClose}
-          width='12'
-          height='12'
-          viewBox='0 0 12 12'
-          fill='none'
-          xmlns='http://www.w3.org/2000/svg'
+          width="12"
+          height="12"
+          viewBox="0 0 12 12"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
         >
           <path
-            d='M0.75 11.236L5.993 5.993L11.236 11.236M11.236 0.75L5.992 5.993L0.75 0.75'
-            stroke='#2B2B2B'
-            strokeWidth='1.5'
-            strokeLinecap='round'
-            strokeLinejoin='round'
+            d="M0.75 11.236L5.993 5.993L11.236 11.236M11.236 0.75L5.992 5.993L0.75 0.75"
+            stroke="#2B2B2B"
+            strokeWidth="1.5"
+            strokeLinecap="round"
+            strokeLinejoin="round"
           />
         </svg>
-        <div className='flex flex-col gap-y-6.5'>
+        <div className="flex flex-col gap-y-6.5">
           {" "}
           {/*Create Agent text */}
-          <div className='flex flex-col gap-y-2 text-center'>
-            <span className='text-xl font-semibold text-bg'>
+          <div className="flex flex-col gap-y-2 text-center">
+            <span className="text-xl font-semibold text-bg">
               {isEditing ? "Edit Agent" : "Create New Agent"}
             </span>
-            <p className='text-grey text-base font-normal'>
+            <p className="text-grey text-base font-normal">
               {isEditing
                 ? "Update your AI agent's personality, knowledge and channels."
                 : "Configure your AI agent's personality, knowledge and channels."}
             </p>
           </div>
           {/*Assign to channel */}
-          <div className='flex flex-col gap-y-6 h-80 overflow-scroll no-scrollbar'>
+          <div className="flex flex-col gap-y-6 h-80 overflow-scroll no-scrollbar">
             {/*Agent information */}
-            <div className='flex items-center gap-x-4'>
+            <div className="flex items-center gap-x-4">
               {/*Agent Name */}
-              <div className='flex flex-col gap-y-1.5'>
-                <label htmlFor='' className='text-sm font-bold text-black'>
+              <div className="flex flex-col gap-y-1.5">
+                <label htmlFor="" className="text-sm font-bold text-black">
                   Agent Name
                 </label>
                 <input
-                  type='text'
-                  className='p-2 border border-light-grey rounded-lg w-80 outline-none'
-                  name='name'
-                  id=''
+                  type="text"
+                  className="p-2 border border-light-grey rounded-lg w-80 outline-none"
+                  name="name"
+                  id=""
                   value={name}
                   onChange={(e) => setName(e.target.value)}
                 />
               </div>
 
               {/*Tone */}
-              <div className='relative flex flex-col gap-y-1.5'>
-                <label htmlFor='' className='text-sm font-bold text-black'>
+              <div className="relative flex flex-col gap-y-1.5">
+                <label htmlFor="" className="text-sm font-bold text-black">
                   Tone
                 </label>
                 <div
-                  className='p-2 border  text-sm font-normal text-black cursor-pointer border-light-grey w-80 rounded-lg flex items-center gap-x-1 justify-between'
+                  className="p-2 border  text-sm font-normal text-black cursor-pointer border-light-grey w-80 rounded-lg flex items-center gap-x-1 justify-between"
                   onClick={handleTone}
                 >
                   {toneList || "Professional"}{" "}
                   <svg
-                    width='16'
-                    height='16'
-                    viewBox='0 0 16 16'
-                    fill='none'
-                    xmlns='http://www.w3.org/2000/svg'
+                    width="16"
+                    height="16"
+                    viewBox="0 0 16 16"
+                    fill="none"
+                    xmlns="http://www.w3.org/2000/svg"
                   >
-                    <g opacity='0.5'>
+                    <g opacity="0.5">
                       <path
-                        d='M4 6L8 10L12 6'
-                        stroke='#2B2B2B'
-                        strokeWidth='1.33333'
-                        strokeLinecap='round'
-                        strokeLinejoin='round'
+                        d="M4 6L8 10L12 6"
+                        stroke="#2B2B2B"
+                        strokeWidth="1.33333"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
                       />
                     </g>
                   </svg>
                 </div>{" "}
                 {selectTone && (
-                  <div className='absolute top-17 flex flex-col gap-y-4 z-50 bg-white w-full shadow-md rounded-lg p-4'>
+                  <div className="absolute top-17 flex flex-col gap-y-4 z-50 bg-white w-full shadow-md rounded-lg p-4">
                     {tone.map((item) => (
                       <span
                         key={item}
-                        className='cursor-pointer text-black text-sm font-normal hover:opacity-60'
+                        className="cursor-pointer text-black text-sm font-normal hover:opacity-60"
                         onClick={() => {
                           setToneList(item);
                           handleTone();
@@ -216,65 +216,65 @@ export default function CreateAgent({ onClose, agent = null }) {
             </div>
 
             {/*Channels */}
-            <div className='flex flex-col gap-y-6'>
+            <div className="flex flex-col gap-y-6">
               <Channels
                 selectedChannels={selectedChannels}
                 onChannelChange={setSelectedChannels}
               />
 
               {/*Automation rules */}
-              <div className='flex flex-col gap-y-2'>
-                <label htmlFor='' className='text-sm font-bold text-black'>
+              <div className="flex flex-col gap-y-2">
+                <label htmlFor="" className="text-sm font-bold text-black">
                   Automation rules
                 </label>
-                <div className='border border-light-grey flex justify-between p-4 rounded-xl'>
-                  <div className='flex items-center gap-x-2'>
-                    <div className='p-3.5 w-fit rounded-lg bg-light-grey'>
-                      <img src={reply} alt='' />
+                <div className="border border-light-grey flex justify-between p-4 rounded-xl">
+                  <div className="flex items-center gap-x-2">
+                    <div className="p-3.5 w-fit rounded-lg bg-light-grey">
+                      <img src={reply} alt="" />
                     </div>
-                    <div className='flex flex-col gap-y-1'>
-                      <h3 className='text-xs font-medium text-black'>
+                    <div className="flex flex-col gap-y-1">
+                      <h3 className="text-xs font-medium text-black">
                         Auto Reply
                       </h3>
-                      <span className='text-[10px] font-normal text-grey'>
+                      <span className="text-[10px] font-normal text-grey">
                         AI responds instantly to common queries
                       </span>
                     </div>
                   </div>
-                  <Switch color='warning' />
+                  <Switch color="warning" />
                 </div>
               </div>
 
               {/*Knowledge base */}
-              <div className='flex flex-col gap-y-4'>
-                <div className='flex flex-col gap-y-0.5'>
-                  <h3 className='text-sm font-bold text-black'>
+              <div className="flex flex-col gap-y-4">
+                <div className="flex flex-col gap-y-0.5">
+                  <h3 className="text-sm font-bold text-black">
                     Knowledge base
                   </h3>
-                  <span className='text-[10px] font-normal text-grey'>
+                  <span className="text-[10px] font-normal text-grey">
                     This agent will only answer questions based on the sources
                     you add here.
                   </span>
                 </div>
                 {/*Upload pdf */}
-                <div className='grid grid-cols-2 gap-x-4'>
+                <div className="grid grid-cols-2 gap-x-4">
                   <UploadKnowledge details={details} setDetails={setDetails} />
                   <input
-                    type='text'
-                    className='p-4 border border-light-grey rounded-lg w-full h-fit outline-none'
-                    placeholder='Website URL'
+                    type="text"
+                    className="p-4 border border-light-grey rounded-lg w-full h-fit outline-none"
+                    placeholder="Website URL"
                     value={details.website}
                     onChange={(e) =>
                       setDetails({ ...details, website: e.target.value })
                     }
-                    name='website'
-                    id=''
+                    name="website"
+                    id=""
                   />
                 </div>
               </div>
-              <div className='flex justify-end w-full'>
+              <div className="flex justify-end w-full">
                 <button
-                  className='bg-bg py-3 px-6 rounded-xl text-white font-semibold text-sm cursor-pointer hover:opacity-50'
+                  className="bg-bg py-3 px-6 rounded-xl text-white font-semibold text-sm cursor-pointer hover:opacity-50"
                   onClick={handleCreateAgent}
                 >
                   {isEditing ? "Save Changes" : "Create Agent"}

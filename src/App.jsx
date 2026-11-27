@@ -1,5 +1,5 @@
 /** @format */
-import { Route, Routes, useLocation } from "react-router-dom";
+import { Route, Routes, useLocation, useNavigate } from "react-router-dom";
 import "./styles.css";
 import FirstScreen from "./pages/Authentication/Onboarding/FirstScreen";
 import img from "./assets/Onboarding/leftPanel.svg";
@@ -39,6 +39,17 @@ export default function App() {
   const ref = useRef(null);
 
   const location = useLocation();
+  const navigate = useNavigate();
+
+  useEffect(() => {
+    const handleSessionExpired = () => {
+      navigate("/signin", { replace: true });
+    };
+
+    window.addEventListener("auth:session-expired", handleSessionExpired);
+    return () =>
+      window.removeEventListener("auth:session-expired", handleSessionExpired);
+  }, [navigate]);
 
   useEffect(() => {
     // Simulate loading for 3.5 seconds

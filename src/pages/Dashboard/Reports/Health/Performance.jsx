@@ -1,6 +1,7 @@
 /** @format */
 
-export default function Performance() {
+export default function Performance({ performance }) {
+  console.log(performance);
   return (
     <div className="flex flex-col gap-y-7.5 border border-light-grey p-4 rounded-2xl">
       <div className="flex flex-col gap-y-1.5">
@@ -30,6 +31,40 @@ export default function Performance() {
           SLA Compliance
         </span>
       </div>
+      {performance.length === 0 && (
+        <span className="text-black text-sm font-semibold flex w-full text-center items-center ">
+          No data available
+        </span>
+      )}
+
+      {performance.length > 0 &&
+        performance.map((data, index) => (
+          <div
+            className="grid grid-cols-6 w-full pb-6 border-b-2 border-b-light-grey"
+            key={index}
+          >
+            <span className="text-sm font-semibold text-light-black capitalize">
+              {data.label}
+            </span>
+            <span className="text-sm font-semibold text-light-black text-center">
+              {data.conversationCount}
+            </span>
+            <span className="text-sm font-semibold text-light-black text-center">
+              {data.avgFirstResponseSeconds}s
+            </span>
+            <span className="text-sm font-semibold text-light-black text-center">
+              {data.avgResolutionSeconds === null
+                ? "-"
+                : `${data.avgFirstResponseSeconds}s`}
+            </span>
+            <span className="text-sm font-semibold text-light-black text-center">
+              {data.percentResolvedByAi}%
+            </span>
+            <span className="text-sm font-semibold text-light-black">
+              SLA Compliance
+            </span>
+          </div>
+        ))}
     </div>
   );
 }

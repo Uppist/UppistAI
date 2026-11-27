@@ -55,7 +55,7 @@ export default function SignIn({ appLoading, setAppLoading }) {
           }, 4000);
         })
         .catch((err) => {
-          console.log(err.response);
+          console.log(err);
           setAppLoading(false);
           setTimeout(() => {
             setAppLoading(false);
