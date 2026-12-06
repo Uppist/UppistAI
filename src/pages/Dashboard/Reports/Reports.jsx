@@ -4,12 +4,15 @@ import ai from "../../../assets/Dashboard/dashboard/ai.svg";
 import time from "../../../assets/Dashboard/dashboard/time.svg";
 import contact from "../../../assets/Dashboard/dashboard/contact.svg";
 import score from "../../../assets/Dashboard/dashboard/score.svg";
+
 import convo from "../../../assets/Dashboard/intelligence/roi/convo.svg";
 import cost from "../../../assets/Dashboard/intelligence/roi/cost.svg";
 import agent_svg from "../../../assets/Dashboard/intelligence/roi/agent.svg";
 import agent from "../../../assets/Dashboard/dashboard/agent.svg";
 
 import gain from "../../../assets/Dashboard/intelligence/roi/gain.svg";
+import resolved from "../../../assets/Dashboard/intelligence/health/resolved.svg";
+import sla from "../../../assets/Dashboard/intelligence/health/sla.svg";
 import rate from "../../../assets/Dashboard/intelligence/agent/agent.svg";
 import confidence from "../../../assets/Dashboard/intelligence/agent/confidence.svg";
 import negative from "../../../assets/Dashboard/intelligence/customer/negative.svg";
@@ -21,6 +24,7 @@ import Health from "./Health/Health";
 import CustomerSatisfaction from "./CustomerSatisfaction/CustomerSatisfaction";
 import ROI from "./ROI/ROI";
 import Performance from "./Performance/Performance";
+import { TimeConverter } from "../../../utils/TImeConverter";
 
 const safeMetricValue = (value) => {
   if (typeof value === "number" && Number.isFinite(value)) return value;
@@ -38,7 +42,7 @@ export default function Reports() {
 
   const {
     totalConversations,
-    resolved,
+
     responseTime,
     Csat,
     liveAgentResolved,
@@ -63,8 +67,8 @@ export default function Reports() {
     kpis = costRoi ?? {};
   }
 
-  // console.log(kpis);
-  console.log(aiAgentPerformance.kpis);
+  console.log(kpis);
+  // console.log(costRoi);
 
   const list = [
     {
@@ -80,21 +84,21 @@ export default function Reports() {
       increase: `↑ ${safeMetricValue(kpis.closedTickets?.percentChange)}% vs last week`,
     },
     {
-      svg: ai,
+      svg: resolved,
       text: "Resolved by AI",
       number: `${safeMetricValue(kpis.percentResolvedByAi?.value)}%`,
       increase: `↑ ${safeMetricValue(kpis.percentResolvedByAi?.percentChange)}% vs last week`,
     },
     {
-      svg: score,
+      svg: sla,
       text: "SLA compliance",
-      number: `${safeMetricValue(Csat.value)}/${safeMetricValue(Csat.scale)}`,
-      increase: `↑ ${safeMetricValue(Csat.delta)}% vs last week`,
+      number: `${safeMetricValue(0)}`,
+      increase: `↑ ${safeMetricValue(0)}% vs last week`,
     },
     {
       svg: time,
       text: "Avg. resolution time",
-      number: `${safeMetricValue(kpis.averageResolutionTime?.seconds)}s`,
+      number: `${TimeConverter(safeMetricValue(kpis.averageResolutionTime?.seconds))}`,
       increase: `↑ faster by ${safeMetricValue(kpis.averageResolutionTime?.deltaSeconds)}s`,
     },
     {
@@ -109,26 +113,26 @@ export default function Reports() {
     {
       svg: score,
       text: "Overall CSAT",
-      number: `${safeMetricValue(kpis.avgCsat?.value)}/${safeMetricValue(kpis.avgCsat?.scale)}`,
-      increase: `↑ ${safeMetricValue(kpis.avgCsat?.delta)}% vs last week`,
+      number: `${safeMetricValue(kpis.overallCsat?.value)}/${safeMetricValue(kpis.overallCsat?.scale)}`,
+      increase: `↑ ${safeMetricValue(kpis.overallCsat?.delta)}% vs last week`,
     },
     {
       svg: confidence,
       text: "Positive Sentiment",
-      // number: `${safeMetricValue(liveAgentResolved.percent)}%`,
-      // increase: `↑ ${safeMetricValue(totalConversations.percentChange)}% vs last week`,
+      number: `${safeMetricValue(kpis.positiveSentimentPercent?.value)}%`,
+      increase: `↑ ${safeMetricValue(kpis.positiveSentimentPercent?.percentChange)}% vs last week`,
     },
     {
       svg: negative,
       text: "Neutral Sentiment",
-      // number: `${safeMetricValue(liveAgentResolved.percent)}%`,
-      // increase: `↑ ${safeMetricValue(liveAgentResolved.percentChange)}% vs last week`,
+      number: `${safeMetricValue(kpis.neutralSentimentPercent?.value)}%`,
+      increase: `↑ ${safeMetricValue(kpis.neutralSentimentPercent?.percentChange)}% vs last week`,
     },
     {
       svg: low,
       text: "Low CSAT alerts",
-      number: `${safeMetricValue(Csat.value)}/${safeMetricValue(Csat.scale)}`,
-      increase: `↑ ${safeMetricValue(Csat.delta)}% vs last week`,
+      number: `${safeMetricValue(kpis.lowCsatAlerts?.value)}`,
+      increase: `↑ ${safeMetricValue(kpis.lowCsatAlerts?.percentChange)}% vs last week`,
     },
   ];
 
@@ -136,27 +140,27 @@ export default function Reports() {
     {
       svg: rate,
       text: "AI resolution rate",
-      // number: `${safeMetricValue(Csat.value)}/${safeMetricValue(Csat.scale)}`,
-      number: "90%",
-      increase: `↑ ${safeMetricValue(Csat.delta)}% vs last week`,
+      number: `${safeMetricValue(kpis.aiResolutionRate.percent)}%`,
+      // number: "90%",
+      increase: `↑ ${safeMetricValue(kpis.aiResolutionRate.percentChange)}% vs last week`,
     },
     {
       svg: confidence,
       text: "Avg. AI confidence",
-      number: `${safeMetricValue(liveAgentResolved.percent)}%`,
-      increase: `↑ ${safeMetricValue(totalConversations.percentChange)}% vs last week`,
+      number: `${safeMetricValue(kpis.averageAiConfidence.percent)}%`,
+      increase: `↑ ${safeMetricValue(kpis.averageAiConfidence.percentChange)}% vs last week`,
     },
     {
       svg: agent,
       text: "Live agent utilisation",
-      number: `${safeMetricValue(liveAgentResolved.percent)}%`,
-      increase: `↑ ${safeMetricValue(liveAgentResolved.percentChange)}% vs last week`,
+      number: `${safeMetricValue(kpis.liveAgentUtilization.percent)}%`,
+      increase: `↑ ${safeMetricValue(kpis.liveAgentUtilization.percentChange)}% vs last week`,
     },
     {
       svg: score,
       text: "AI vs Live agent CSAT",
-      // number: `${safeMetricValue(Csat.value)}/${safeMetricValue(Csat.scale)}`,
-      number: "4.8 vs 4.0",
+      number: `${safeMetricValue(kpis.aiVsAgentCsat.ai.value)} vs ${safeMetricValue(kpis.aiVsAgentCsat.liveAgent.value)}`,
+      // number: "4.8 vs 4.0",
     },
   ];
 

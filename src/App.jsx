@@ -85,16 +85,16 @@ export default function App() {
       setShowRoute(true);
     }, 1000);
 
-    // Finish after the new route has rendered
+    // Finish after showRoute makes the new route visible.
     const completeTimer = setTimeout(() => {
       ref.current?.complete();
-    }, 600);
+    }, 1300);
 
     return () => {
       clearTimeout(progressTimer);
       clearTimeout(completeTimer);
     };
-  }, [location.pathname, appLoading]);
+  }, [location.pathname, location.search, appLoading]);
 
   if (appLoading) {
     return <Loader />;
@@ -169,7 +169,10 @@ export default function App() {
 
           <Route element={<DashboardLayout showRoute={showRoute} />}>
             <Route path="/dashboard" element={<Content />} />
-            <Route path="/contacts" element={<Contacts />} />
+            <Route
+              path="/contacts"
+              element={<Contacts showRoute={showRoute} />}
+            />
             <Route path="/audit_logs" element={<Audit />} />
             <Route path="/intelligence" element={<Reports />} />
             <Route path="/integrations" element={<Integrations />} />

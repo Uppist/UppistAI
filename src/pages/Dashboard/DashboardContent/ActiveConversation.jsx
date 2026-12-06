@@ -32,10 +32,10 @@ export default function ActiveConversation({ conversation_volume }) {
   const location = useLocation();
   const path = location.pathname === "/intelligence";
   // console.log(activeChannels);
-  const volumeData = location.pathname.includes("/intelligence")
-    ? conversation_volume
-    : activeChannels;
-  const volume = Array.isArray(volumeData) ? volumeData : [];
+  const volumeData = path ? conversation_volume : activeChannels;
+  const volume = Array.isArray(volumeData)
+    ? [...volumeData].sort((a, b) => Number(b.count) - Number(a.count))
+    : [];
   const maxValue = volume.reduce((max, item) => {
     const count = Number(item.count);
     return Number.isFinite(count) ? Math.max(max, count) : max;

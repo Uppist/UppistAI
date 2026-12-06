@@ -1,11 +1,19 @@
-import React from "react";
+import React, { useContext } from "react";
 import CSAT from "./CSAT";
 import SentimentTrend from "./SentimentTrend";
 import LowCSAT from "./LowCSAT";
 import SentimentByTopic from "./SentimentByTopic";
 import CSATByAgent from "./CSATByAgent";
+import { IntelligenceContext } from "../../../../contexts/Context";
 
 export default function CustomerSatisfaction({ list }) {
+  const { customerSatisfaction } = useContext(IntelligenceContext);
+  const low_csat = customerSatisfaction?.lowCsatLog;
+  const sentiment_trend = customerSatisfaction?.sentimentTrend;
+  const by_topic = customerSatisfaction?.sentimentByTopic;
+  const by_agent = customerSatisfaction?.liveAgentCsat;
+  const csat_trend = customerSatisfaction?.csatTrend;
+
   return (
     <div className="flex flex-col  gap-y-10 mt-2 ">
       {/*first container */}
@@ -30,15 +38,15 @@ export default function CustomerSatisfaction({ list }) {
       </div>
       {/*second container */}
       <div className="grid grid-cols-2 gap-x-10">
-        <CSAT />
-        <SentimentTrend />
+        <CSAT csat_trend={csat_trend} />
+        <SentimentTrend sentiment_trend={sentiment_trend} />
       </div>
 
       {/*third container */}
       <div className="grid grid-cols-3 gap-5 pb-5">
-        <LowCSAT />
-        <SentimentByTopic />
-        <CSATByAgent />
+        <LowCSAT low_csat={low_csat} />
+        <SentimentByTopic by_topic={by_topic} />
+        <CSATByAgent by_agent={by_agent} />
       </div>
     </div>
   );

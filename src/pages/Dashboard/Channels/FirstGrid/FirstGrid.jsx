@@ -93,7 +93,7 @@ export default function FirstGrid({
                 }`}
                 onClick={() => setActiveWhatsapp(data.id)}
               >
-                {data.phoneNumberId}
+                {data.businessName || data.phoneNumberId}
               </span>
             ))}
           </div>

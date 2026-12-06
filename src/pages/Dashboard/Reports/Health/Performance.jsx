@@ -60,8 +60,8 @@ export default function Performance({ performance }) {
             <span className="text-sm font-semibold text-light-black text-center">
               {data.percentResolvedByAi}%
             </span>
-            <span className="text-sm font-semibold text-light-black">
-              SLA Compliance
+            <span className="text-sm font-semibold text-light-black text-center">
+              {data.slaCompliance || "-"}
             </span>
           </div>
         ))}

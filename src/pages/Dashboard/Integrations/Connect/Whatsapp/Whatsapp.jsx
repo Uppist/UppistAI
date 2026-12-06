@@ -7,6 +7,8 @@ import { Box, CircularProgress } from "@mui/material";
 import { ChannelContext } from "../../../../../contexts/Context";
 export default function Whatsapp({ onClose, onConnect, Success }) {
   const [number, setNumber] = useState({
+    name: "",
+    phone_number: "",
     number: "",
     business: "",
     token: "",
@@ -20,6 +22,8 @@ export default function Whatsapp({ onClose, onConnect, Success }) {
 
   function Next() {
     const data = {
+      businessName: number.name,
+      businessPhoneNumber: number.phone_number,
       phoneNumberId: number.number,
       wabaId: number.business,
       accessToken: number.token,
@@ -30,13 +34,13 @@ export default function Whatsapp({ onClose, onConnect, Success }) {
     api
       .post("/channels/whatsapp", data, { headers })
       .then(async (res) => {
-        // console.log(res.data);
+        console.log(res.data);
         await fetchChannelData();
         Success();
         setIsClick(false);
       })
       .catch((err) => {
-        console.log(err);
+        console.log(err.message);
         toast.error(
           err.response?.message || "Unable to connect WhatsApp channel.",
         );
@@ -44,7 +48,12 @@ export default function Whatsapp({ onClose, onConnect, Success }) {
       });
   }
 
-  const isNumber = number.number && number.business && number.token;
+  const isNumber =
+    number.name &&
+    number.phone_number &&
+    number.number &&
+    number.business &&
+    number.token;
   return (
     <div className="flex flex-col gap-y-5 overflow-scroll no-scrollbar h-90">
       {" "}
@@ -57,8 +66,8 @@ export default function Whatsapp({ onClose, onConnect, Success }) {
           <input
             type="text"
             className="border border-light-grey w-full rounded-lg p-2.5 flex items-center outline-none bg-transparent text-sm font-normal text-black ml-1"
-            // name="number"
-            // value={number.number}
+            name="name"
+            value={number.name}
             onChange={handleClick}
             id=""
           />
@@ -72,8 +81,8 @@ export default function Whatsapp({ onClose, onConnect, Success }) {
           <input
             type="text"
             className="border border-light-grey w-full rounded-lg p-2.5 flex items-center outline-none bg-transparent text-sm font-normal text-black ml-1"
-            // name="number"
-            // value={number.number}
+            name="phone_number"
+            value={number.phone_number}
             onChange={handleClick}
             id=""
           />

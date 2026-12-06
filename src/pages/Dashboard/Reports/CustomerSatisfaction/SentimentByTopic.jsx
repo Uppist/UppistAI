@@ -1,6 +1,6 @@
 import React from "react";
 
-export default function SentimentByTopic() {
+export default function SentimentByTopic({ by_topic }) {
   return (
     <div className="border border-light-grey h-fit rounded-2xl p-4 flex flex-col gap-y-9 ">
       {/*Text */}
@@ -22,11 +22,28 @@ export default function SentimentByTopic() {
           <h3 className="text-sm font-semibold text-black">Negative</h3>
         </div>
 
-        <div className="grid grid-cols-[1fr_70px_70px_70px] gap-3 items-center pb-3 border-b border-light-grey">
-          <h3 className="text-sm font-medium text-light-black">Order Status</h3>
-          <h3 className="text-sm font-medium text-light-black">74%</h3>
-          <h3 className="text-sm font-medium text-light-black">18%</h3>
-          <h3 className="text-sm font-medium text-light-black">8%</h3>
+        {by_topic.length === 0 && "-"}
+
+        <div className="flex flex-col gap-3">
+          {by_topic.map((data, index) => (
+            <div
+              className="grid grid-cols-[1fr_70px_70px_70px] gap-3 items-center pb-3 border-b border-light-grey"
+              key={index}
+            >
+              <h3 className="text-sm font-medium text-light-black capitalize">
+                {data.tag}
+              </h3>
+              <h3 className="text-sm font-medium text-light-black text-center">
+                {data.positivePercent}%
+              </h3>
+              <h3 className="text-sm font-medium text-light-black text-center">
+                {data.neutralPercent}%
+              </h3>
+              <h3 className="text-sm font-medium text-light-black text-center">
+                {data.negativePercent}%
+              </h3>
+            </div>
+          ))}
         </div>
       </div>
     </div>

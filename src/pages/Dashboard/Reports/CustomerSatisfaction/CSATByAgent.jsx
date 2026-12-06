@@ -1,6 +1,6 @@
 import React from "react";
 
-export default function CSATByAgent() {
+export default function CSATByAgent({ by_agent }) {
   return (
     <div className="border border-light-grey h-fit rounded-2xl p-4 flex flex-col gap-y-9 ">
       {/*Text */}
@@ -20,11 +20,28 @@ export default function CSATByAgent() {
           <h3 className="text-sm font-semibold text-black">CSAT Score</h3>
         </div>
 
-        <div className="grid grid-cols-[1fr_150px_100px] gap-2 items-center pb-3 border-b border-light-grey">
-          <h3 className="text-sm font-medium text-light-black">Daniel Smith</h3>
-          <h3 className="text-sm font-medium text-light-black">236</h3>
-          <h3 className="text-sm font-medium text-light-black">4.5</h3>
-        </div>
+        {by_agent.length === 0 && "-"}
+
+        {by_agent.length > 0 && (
+          <div className="flex flex-col gap-3">
+            {by_agent.map((data, index) => (
+              <div
+                key={index}
+                className="border-b border-light-grey grid grid-cols-[1fr_150px_100px] gap-2 items-center pb-3 "
+              >
+                <h3 className="text-sm font-medium text-light-black">
+                  {data.name}
+                </h3>
+                <h3 className="text-sm font-medium text-light-black text-center">
+                  {data.conversationsResolved}
+                </h3>
+                <h3 className="text-sm font-medium text-light-black text-center">
+                  {data.csat}
+                </h3>
+              </div>
+            ))}
+          </div>
+        )}
       </div>
     </div>
   );

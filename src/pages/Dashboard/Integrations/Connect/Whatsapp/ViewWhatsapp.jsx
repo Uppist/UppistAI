@@ -50,7 +50,7 @@ export default function ViewWhatsapp({ onClose }) {
           {whatsapp.map((data, index) => (
             <div className="flex items-center justify-between" key={index}>
               <span className="capitalize text-sm font-medium text-black">
-                {data.phoneNumberId}
+                {data.businessName || data.phoneNumberId}
               </span>
               <button
                 type="button"

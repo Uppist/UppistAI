@@ -8,11 +8,12 @@ import { IntelligenceContext } from "../../../../contexts/Context";
 export default function Health({ list }) {
   const { operationalHealth } = useContext(IntelligenceContext);
 
-  console.log(operationalHealth);
+  // console.log(operationalHealth);
 
   const performance = operationalHealth?.channelPerformance;
   const topIntent = operationalHealth?.topIntentTags;
   const conversation_volume = operationalHealth?.conversationVolumeByChannel;
+  const peak = operationalHealth?.peakHours;
 
   return (
     <div className="flex flex-col  gap-y-10 mt-2 ">
@@ -40,7 +41,7 @@ export default function Health({ list }) {
       {/*Second container */}
       <div className="grid grid-cols-2 gap-x-10">
         <ActiveConversation conversation_volume={conversation_volume} />
-        <PeakHours />
+        <PeakHours peak={peak} />
       </div>
 
       {/*third */}
