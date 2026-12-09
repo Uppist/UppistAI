@@ -1,31 +1,42 @@
 import React from "react";
-
-export default function AIvsAgent() {
+import { TimeConverter } from "../../../../utils/TImeConverter";
+const safeMetricValue = (value) => {
+  if (typeof value === "number" && Number.isFinite(value)) return value;
+  if (typeof value === "string" && value.trim() !== "")
+    return Number(value) || 0;
+  if (Array.isArray(value)) return value.length;
+  return 0;
+};
+export default function AIvsAgent({ aiVsLive }) {
   const list = [
     {
       order_name: "Closed tickets",
-      ai: "236",
-      live_agent: "20",
+      ai: safeMetricValue(aiVsLive?.ai?.closedTickets),
+      live_agent: aiVsLive?.liveAgent?.closedTickets,
     },
     {
       order_name: "Resolution rate",
-      ai: "84.4%",
-      live_agent: "15.2%",
+      ai: `${safeMetricValue(aiVsLive?.ai?.resolutionRate)}%`,
+      live_agent: `${safeMetricValue(aiVsLive?.liveAgent?.resolutionRate)}%`,
     },
     {
       order_name: "Avg. first response",
-      ai: "1.2s",
-      live_agent: "3m 42s",
+      ai: TimeConverter(safeMetricValue(aiVsLive?.ai?.avgFirstResponseSeconds)),
+      live_agent: TimeConverter(
+        safeMetricValue(aiVsLive?.liveAgent?.avgFirstResponseSeconds),
+      ),
     },
     {
       order_name: "Avg. time to close",
-      ai: "1m 48s",
-      live_agent: "14m 32s",
+      ai: TimeConverter(safeMetricValue(aiVsLive?.ai?.avgCloseSeconds)),
+      live_agent: TimeConverter(
+        safeMetricValue(aiVsLive?.liveAgent?.avgCloseSeconds),
+      ),
     },
     {
       order_name: "CSAT",
-      ai: "4.8",
-      live_agent: "4.5",
+      ai: safeMetricValue(aiVsLive?.ai?.csat),
+      live_agent: aiVsLive?.liveAgent?.csat,
     },
   ];
 

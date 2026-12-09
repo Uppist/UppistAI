@@ -1,6 +1,24 @@
 import React from "react";
+import api from "../../../../api/axios";
 
 export default function LowCSAT({ low_csat }) {
+  const id = low_csat?.map((data) => data.conversation.id);
+
+  console.log(id);
+  console.log(low_csat);
+  // function getUser() {
+  const token = localStorage.getItem("Token");
+  const headers = { Authorization: `Bearer ${token}` };
+
+  api
+    .get(`/users/:${id}`, { headers })
+    .then((res) => {
+      console.log(res.data);
+    })
+    .catch((err) => {
+      console.log(err.message);
+    });
+  // }
   return (
     <div className="border border-light-grey h-fit rounded-2xl p-4 flex flex-col gap-y-9 ">
       {/*Text */}

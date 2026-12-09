@@ -65,16 +65,16 @@ export default function Content() {
     userDetails?.tenant?.onboardingCompleted === false && isVisible;
 
   return (
-    <div className="flex flex-col  gap-y-10 pl-6 mt-5 lg:h-140 2xl:h-190 overflow-scroll no-scrollbar w-auto pr-6">
+    <div className='flex flex-col  gap-y-10 pl-6 mt-5 lg:h-140 2xl:h-full overflow-scroll no-scrollbar w-auto pr-6'>
       {/*dashboard for admin and owner */}
       {(userDetails?.user?.role === "owner" ||
         userDetails?.user?.role === "admin") && (
         <>
           {/* If onboarding is not completed */}
           {/* {shouldShowOnboardingBanner ? ( */}
-            {/* // <div className="flex flex-col gap-y-5 items-end bg-pink border border-bg p-8 w-full  rounded-2xl"> */}
-               {/*Cancel */}
-               {/* <svg
+          {/* // <div className="flex flex-col gap-y-5 items-end bg-pink border border-bg p-8 w-full  rounded-2xl"> */}
+          {/*Cancel */}
+          {/* <svg
             //     className="cursor-pointer flex"
             //     onClick={() => setIsVisible(false)}
             //     width="12"
@@ -91,8 +91,8 @@ export default function Content() {
             //       strokeLinejoin="round"
             //     />
             //   </svg> */}
-             {/*Content */}
-             {/* <div className="flex w-full justify-between ">
+          {/*Content */}
+          {/* <div className="flex w-full justify-between ">
             //     <div className="flex flex-col gap-y-2">
             //       <h3 className="text-base font-semibold text-black">
             //         You're almost ready to go
@@ -110,28 +110,27 @@ export default function Content() {
             //       Continue Setup
             //     </button>
             //   </div> */}
-            {/* // </div> */}
+          {/* // </div> */}
           {/* // ) : ( */}
-            {/* // "" */}
+          {/* // "" */}
           {/* // )} */}
 
           {/*first container */}
-          <div className="grid grid-cols-5 gap-x-10 w-full">
+          <div className='grid grid-cols-5 gap-x-10 w-full'>
             {list.map((data, index) => (
               <div
-                className="border border-light-grey p-4 flex flex-col gap-y-2.5 rounded-lg"
-                key={index}
-              >
-                <div className="flex items-center gap-x-2">
-                  <img src={data.svg} alt="" />
-                  <span className="text-xs font-normal text-grey">
+                className='border border-light-grey p-4 flex flex-col gap-y-2.5 rounded-lg'
+                key={index}>
+                <div className='flex items-center gap-x-2'>
+                  <img src={data.svg} alt='' />
+                  <span className='text-xs font-normal text-grey'>
                     {data.text}
                   </span>
                 </div>
-                <span className="text-xl font-semibold text-black">
+                <span className='text-xl font-semibold text-black'>
                   {data.number}
                 </span>
-                <p className="text-[10px] font-medium text-green">
+                <p className='text-[10px] font-medium text-green'>
                   {data.increase}
                 </p>
               </div>
@@ -139,14 +138,14 @@ export default function Content() {
           </div>
 
           {/*Second container */}
-          <div className="grid grid-cols-3 gap-x-10">
+          <div className='grid grid-cols-3 gap-x-10'>
             <RecentConversation />
             <ActiveConversation />
             <TopIntent />
           </div>
 
           {/*third card */}
-          <div className="grid grid-cols-3 gap-x-10 pb-5">
+          <div className='grid grid-cols-3 gap-x-10 pb-5'>
             <NewContact />
             <LatestAuditLog />
             <Channels />

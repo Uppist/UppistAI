@@ -12,7 +12,7 @@ export default function Container({ auditLog = [] }) {
           Every user action is recorded for accountability.{" "}
         </span>
       </div>
-      <div className='flex flex-col gap-y-5 h-80 overflow-scroll no-scrollbar'>
+      <div className='flex flex-col gap-y-5 overflow-scroll no-scrollbar'>
         <div className='grid grid-cols-6 border-b border-b-light-grey pb-7'>
           <span className='text-sm font-semibold text-black'>User</span>
           <span className='text-sm font-semibold text-black'>Role</span>
@@ -40,7 +40,7 @@ export default function Container({ auditLog = [] }) {
             <span className='text-sm font-medium text-grey'>
               {data.user.name}
             </span>
-            <span className='text-sm font-medium text-grey border capitalize border-light-grey w-fit p-2 rounded-sm'>
+            <span className='text-sm font-medium text-grey border h-fit capitalize border-light-grey w-fit p-2 rounded-sm'>
               {data.user.role}
             </span>
             <span className='text-sm font-medium text-grey'>

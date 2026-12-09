@@ -30,7 +30,7 @@ export default function Contacts({ showRoute }) {
               setFilteredContacts={setFilteredContacts}
               setHasActiveFilter={setHasActiveFilter}
             />
-            <div className="h-120 overflow-scroll no-scrollbar">
+            <div className="overflow-scroll no-scrollbar">
               {filteredContacts.length === 0 && hasActiveFilter && (
                 <div className="flex flex-col gap-y-2 items-center justify-center h-full">
                   <span className="text-light-black text-sm font-semibold">

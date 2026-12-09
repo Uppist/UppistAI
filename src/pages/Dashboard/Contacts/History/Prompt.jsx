@@ -1,6 +1,4 @@
 /** @format */
-
-import { toast } from "react-toastify";
 import { formatDateTime } from "../../../../utils/DateTime";
 import ReactMarkdown from "react-markdown";
 
@@ -8,7 +6,7 @@ export default function Prompt({ messages }) {
   // console.log(messages);
 
   return (
-    <div className=" h-110 overflow-scroll no-scrollbar">
+    <div className=" overflow-scroll no-scrollbar">
       <div className="border-t border-t-light-grey pt-10 flex flex-col gap-y-5">
         <div className="flex flex-col gap-y-2.5">
           {messages?.map((data) => (

@@ -14,8 +14,10 @@ import {
 import { ReportContext } from "../../../../contexts/Context";
 import dayjs from "dayjs";
 
-export default function ResolutionTrend() {
-  const { activeChannels } = useContext(ReportContext);
+export default function ResolutionTrend({ resolution_trend }) {
+  const data = Array.isArray(resolution_trend?.series)
+    ? resolution_trend.series
+    : [];
 
   // console.log(activeChannels);
   return (
@@ -27,7 +29,7 @@ export default function ResolutionTrend() {
         </h3>
       </div>{" "}
       {/*Legend */}
-      <div className="flex justify-end gap-5 text-sm mt-[-35px]">
+      <div className="flex justify-end gap-5 text-sm -mt-8.75">
         <div className="flex items-center gap-2 text-[#667085] text-xs font-normal">
           <span className="w-3 h-3 rounded-xs bg-[#FF9200]" />
           <span>AI resolved</span>
@@ -45,7 +47,7 @@ export default function ResolutionTrend() {
       </div>
       <ResponsiveContainer width="100%" height="100%">
         <BarChart
-          data={activeChannels.series}
+          data={data}
           margin={{ top: 40, right: 10, left: -10, bottom: 5 }}
           barGap={12}
           barCategoryGap="15%"
@@ -85,7 +87,7 @@ export default function ResolutionTrend() {
             maxBarSize={40}
           />
           <Bar
-            dataKey="liveAgentsResolved"
+            dataKey="liveAgentResolved"
             name="Live Agent resolved"
             fill=" rgba(255, 146, 0, 0.6)"
             radius={[6, 6, 0, 0]}

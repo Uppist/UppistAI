@@ -15,19 +15,19 @@ export default function Performance({ performance }) {
 
       <div className="grid grid-cols-6 w-full pb-6 border-b-2 border-b-light-grey">
         <span className="text-sm font-semibold text-light-black">Channel</span>
-        <span className="text-sm font-semibold text-light-black">
+        <span className="text-sm font-semibold text-light-black text-center">
           Conversations
         </span>
-        <span className="text-sm font-semibold text-light-black">
-          First Response
+        <span className="text-sm font-semibold text-light-black text-center">
+         Average First Response
         </span>
-        <span className="text-sm font-semibold text-light-black">
+        <span className="text-sm font-semibold text-light-black text-center">
           Resolution Time{" "}
         </span>
-        <span className="text-sm font-semibold text-light-black">
+        <span className="text-sm font-semibold text-light-black text-center">
           Resolved by AI
         </span>
-        <span className="text-sm font-semibold text-light-black">
+        <span className="text-sm font-semibold text-light-black text-center">
           SLA Compliance
         </span>
       </div>

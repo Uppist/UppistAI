@@ -1,10 +1,15 @@
-import React from "react";
+import React, { useContext } from "react";
 import ResolutionTrend from "./ResolutionTrend";
 import AIvsAgent from "./AIvsAgent";
 import AgentBreakdown from "./AgentBreakdown";
 import Conversation from "../Conversations";
+import { IntelligenceContext } from "../../../../contexts/Context";
 
 export default function Performance({ list }) {
+  const { aiAgentPerformance } = useContext(IntelligenceContext);
+
+  const resolution_trend = aiAgentPerformance?.resolutionTrend;
+  const aiVsLive = aiAgentPerformance?.aiVsLiveAgent;
   return (
     <div className="flex flex-col  gap-y-10 mt-2 ">
       {/*first container */}
@@ -29,9 +34,9 @@ export default function Performance({ list }) {
       </div>
 
       <div className="grid grid-cols-2 gap-x-10">
-        <ResolutionTrend />
+        <ResolutionTrend resolution_trend={resolution_trend} />
         {/* <Conversation /> */}
-        <AIvsAgent />
+        <AIvsAgent aiVsLive={aiVsLive} />
       </div>
 
       <div>
