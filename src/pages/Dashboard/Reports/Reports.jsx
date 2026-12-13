@@ -208,7 +208,7 @@ export default function Reports() {
   ];
 
   return (
-    <div className='flex flex-col  gap-y-10 pl-6 mt-5 lg:h-140 2xl:h-fit overflow-scroll no-scrollbar w-auto pr-6'>
+    <div className='flex flex-col  gap-y-10 pl-6 mt-5 lg:h-full 2xl:h-full overflow-scroll no-scrollbar w-auto pr-6'>
       <div className='flex items-center gap-7 justify-between'>
         <div className='p-1 border border-light-grey rounded-xl w-fit flex items-center gap-x-3 pr-5'>
           {" "}

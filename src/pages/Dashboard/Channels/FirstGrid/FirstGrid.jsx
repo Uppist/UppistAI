@@ -58,20 +58,20 @@ export default function FirstGrid({
     // console.log(filteredConversations);
   }, []);
   return (
-    <div className="border border-light-grey">
-      <div className="flex flex-col gap-y-3.5 p-4 px-6 ">
-        <h3 className="text-2xl font-semibold text-black">{title}</h3>
+    <div className='border border-light-grey'>
+      <div className='flex flex-col gap-y-3.5 p-4 px-6 '>
+        <h3 className='text-2xl font-semibold text-black'>{title}</h3>
         <input
-          type="search"
-          className="input"
-          name=""
-          placeholder="Search conversations"
-          id=""
+          type='search'
+          className='input'
+          name=''
+          placeholder='Search conversations'
+          id=''
         />
 
         {/*Multiple Whatsapp numbers */}
         {type === "whatsapp" && (
-          <div className="flex items-center gap-x-2 mt-2 flex-wrap gap-y-2">
+          <div className='flex items-center gap-x-2 mt-2 flex-wrap gap-y-2'>
             <span
               className={`py-1.5 px-1.5 text-center w-fit  rounded-sm text-[8px] font-medium cursor-pointer
                 ${
@@ -79,8 +79,7 @@ export default function FirstGrid({
                     ? "bg-pink text-bg "
                     : " text-grey border border-light-grey "
                 }`}
-              onClick={() => setActiveWhatsapp("All_whatsapp")}
-            >
+              onClick={() => setActiveWhatsapp("All_whatsapp")}>
               All Whatsapp Numbers
             </span>
             {whatsapp.map((data, index) => (
@@ -91,8 +90,7 @@ export default function FirstGrid({
                     ? "bg-pink text-bg "
                     : " text-grey border border-light-grey "
                 }`}
-                onClick={() => setActiveWhatsapp(data.id)}
-              >
+                onClick={() => setActiveWhatsapp(data.id)}>
                 {data.businessName || data.phoneNumberId}
               </span>
             ))}
@@ -100,15 +98,14 @@ export default function FirstGrid({
         )}
 
         {/*All chats */}
-        <div className="flex items-center gap-x-2 mt-2">
+        <div className='flex items-center gap-x-2 mt-2'>
           <span
             className={
               active === "All"
                 ? "bg-pink text-bg py-1.5 px-2.5 rounded-sm text-[8px] font-medium cursor-pointer"
                 : "py-1.5 px-2.5 rounded-sm text-[8px] font-medium text-grey border border-light-grey cursor-pointer"
             }
-            onClick={() => setActive("All")}
-          >
+            onClick={() => setActive("All")}>
             All
           </span>
           <span
@@ -117,8 +114,7 @@ export default function FirstGrid({
                 ? "bg-pink text-bg py-1.5 px-2.5 rounded-sm text-[8px] font-medium cursor-pointer"
                 : "py-1.5 px-2.5 rounded-sm text-[8px] font-medium text-grey border border-light-grey cursor-pointer"
             }
-            onClick={() => setActive("closed")}
-          >
+            onClick={() => setActive("closed")}>
             Closed
           </span>
 
@@ -128,8 +124,7 @@ export default function FirstGrid({
                 ? "bg-pink text-bg py-1.5 px-2.5 rounded-sm text-[8px] font-medium cursor-pointer"
                 : "py-1.5 px-2.5 rounded-sm text-[8px] font-medium text-grey border border-light-grey cursor-pointer"
             }
-            onClick={() => setActive("open")}
-          >
+            onClick={() => setActive("open")}>
             Open
           </span>
 
@@ -141,8 +136,7 @@ export default function FirstGrid({
                     ? "bg-pink text-bg py-1.5 px-2.5 rounded-sm text-[8px] font-medium cursor-pointer"
                     : "py-1.5 px-2.5 rounded-sm text-[8px] font-medium text-grey border border-light-grey cursor-pointer"
                 }
-                onClick={() => setActive("instagram")}
-              >
+                onClick={() => setActive("instagram")}>
                 Instagram
               </span>
               <span
@@ -151,8 +145,7 @@ export default function FirstGrid({
                     ? "bg-pink text-bg py-1.5 px-2.5 rounded-sm text-[8px] font-medium cursor-pointer"
                     : "py-1.5 px-2.5 rounded-sm text-[8px] font-medium text-grey border border-light-grey cursor-pointer"
                 }
-                onClick={() => setActive("x")}
-              >
+                onClick={() => setActive("x")}>
                 X
               </span>
             </>
@@ -161,42 +154,40 @@ export default function FirstGrid({
       </div>
       {/*Customer details */}
       {conversationsToDisplay.length === 0 ? (
-        <span className="text-black p-4 text-center w-full mt-40 flex items-center justify-center">
+        <span className='text-black p-4 text-center w-full mt-40 flex items-center justify-center'>
           No message yet
         </span>
       ) : (
-        <div className="h-110 overflow-scroll no-scrollbar">
+        <div className='overflow-scroll no-scrollbar'>
           {conversationsToDisplay.map((data) => (
             <div
-              className="flex items-center justify-between cursor-pointer p-4 px-6 border-b border-b-light-grey hover:bg-[#FCFCFC] "
-              onClick={() => handleEmailClick(data)}
-            >
-              <div className="flex items-center gap-x-2">
+              className='flex items-center justify-between cursor-pointer p-4 px-6 border-b border-b-light-grey hover:bg-[#FCFCFC] '
+              onClick={() => handleEmailClick(data)}>
+              <div className='flex items-center gap-x-2'>
                 <svg
-                  width="36"
-                  height="36"
-                  viewBox="0 0 36 36"
-                  fill="none"
-                  xmlns="http://www.w3.org/2000/svg"
-                >
-                  <rect width="36" height="36" rx="18" fill="#F3F4F6" />
+                  width='36'
+                  height='36'
+                  viewBox='0 0 36 36'
+                  fill='none'
+                  xmlns='http://www.w3.org/2000/svg'>
+                  <rect width='36' height='36' rx='18' fill='#F3F4F6' />
                   <path
-                    d="M13.4813 20.4016C12.3023 21.1037 9.21114 22.5371 11.0939 24.3308C12.0136 25.207 13.0379 25.8337 14.3257 25.8337H21.6743C22.9621 25.8337 23.9864 25.207 24.9061 24.3308C26.7889 22.5371 23.6977 21.1037 22.5187 20.4016C19.754 18.7554 16.246 18.7554 13.4813 20.4016Z"
-                    stroke="#2B2B2B"
-                    stroke-width="1.5"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
+                    d='M13.4813 20.4016C12.3023 21.1037 9.21114 22.5371 11.0939 24.3308C12.0136 25.207 13.0379 25.8337 14.3257 25.8337H21.6743C22.9621 25.8337 23.9864 25.207 24.9061 24.3308C26.7889 22.5371 23.6977 21.1037 22.5187 20.4016C19.754 18.7554 16.246 18.7554 13.4813 20.4016Z'
+                    stroke='#2B2B2B'
+                    strokeWidth='1.5'
+                    strokeLinecap='round'
+                    strokeLinejoin='round'
                   />
                   <path
-                    d="M21.75 12.917C21.75 14.9881 20.0711 16.667 18 16.667C15.9289 16.667 14.25 14.9881 14.25 12.917C14.25 10.8459 15.9289 9.16699 18 9.16699C20.0711 9.16699 21.75 10.8459 21.75 12.917Z"
-                    stroke="#2B2B2B"
-                    stroke-width="1.5"
+                    d='M21.75 12.917C21.75 14.9881 20.0711 16.667 18 16.667C15.9289 16.667 14.25 14.9881 14.25 12.917C14.25 10.8459 15.9289 9.16699 18 9.16699C20.0711 9.16699 21.75 10.8459 21.75 12.917Z'
+                    stroke='#2B2B2B'
+                    strokeWidth='1.5'
                   />
                 </svg>
 
-                <div className="flex flex-col gap-y-2">
-                  <div className="flex flex-col gap-y-1">
-                    <span className="text-sm font-medium text-black">
+                <div className='flex flex-col gap-y-2'>
+                  <div className='flex flex-col gap-y-1'>
+                    <span className='text-sm font-medium text-black'>
                       {type === "chats"
                         ? data.contactName
                         : data.contactIdentifier}
@@ -207,29 +198,27 @@ export default function FirstGrid({
                   </div>
 
                   {data.status === "resolved" ? (
-                    <p className="flex items-center gap-x-1 text-[10px] font-normal text-grey">
+                    <p className='flex items-center gap-x-1 text-[10px] font-normal text-grey'>
                       <svg
-                        width="6"
-                        height="6"
-                        viewBox="0 0 6 6"
-                        fill="none"
-                        xmlns="http://www.w3.org/2000/svg"
-                      >
-                        <rect width="6" height="6" rx="3" fill="#667085" />
+                        width='6'
+                        height='6'
+                        viewBox='0 0 6 6'
+                        fill='none'
+                        xmlns='http://www.w3.org/2000/svg'>
+                        <rect width='6' height='6' rx='3' fill='#667085' />
                       </svg>
                       Closed
                     </p>
                   ) : (
                     data.agentName !== null && (
-                      <p className="flex items-center gap-x-1 text-[10px] font-normal text-grey">
+                      <p className='flex items-center gap-x-1 text-[10px] font-normal text-grey'>
                         <svg
-                          width="6"
-                          height="6"
-                          viewBox="0 0 6 6"
-                          fill="none"
-                          xmlns="http://www.w3.org/2000/svg"
-                        >
-                          <rect width="6" height="6" rx="3" fill="#59C0B6" />
+                          width='6'
+                          height='6'
+                          viewBox='0 0 6 6'
+                          fill='none'
+                          xmlns='http://www.w3.org/2000/svg'>
+                          <rect width='6' height='6' rx='3' fill='#59C0B6' />
                         </svg>
                         {data.aiAgentName} Handling
                       </p>

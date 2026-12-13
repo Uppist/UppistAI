@@ -73,6 +73,12 @@ export default function App() {
   useEffect(() => {
     if (appLoading) return;
 
+    if (location.state?.showLoadingBar === false) {
+      ref.current?.complete();
+      setShowRoute(true);
+      return;
+    }
+
     setShowRoute(false);
 
     // Start the progress bar
@@ -94,7 +100,7 @@ export default function App() {
       clearTimeout(progressTimer);
       clearTimeout(completeTimer);
     };
-  }, [location.pathname, location.search, appLoading]);
+  }, [location.pathname, location.search, location.state, appLoading]);
 
   if (appLoading) {
     return <Loader />;
@@ -110,8 +116,8 @@ export default function App() {
   return (
     <>
       <LoadingBar
-        color="#FF9200"
-        className="bg-[#FF9200] h-1.5 "
+        color='#FF9200'
+        className='bg-[#FF9200] h-1.5 '
         ref={ref}
         height={5}
       />
@@ -124,14 +130,13 @@ export default function App() {
           path && !isMobile
             ? "grid grid-cols-2 h-screen w-screen overflow-hidden"
             : ""
-        }
-      >
-        {path && !isMobile && <img src={img} className="w-screen" alt="" />}
+        }>
+        {path && !isMobile && <img src={img} className='w-screen' alt='' />}
         <Routes>
-          <Route path="/" element={<Step1 />} />
-          <Route path="/email-verification/verify-code" element={<Step2 />} />
+          <Route path='/' element={<Step1 />} />
+          <Route path='/email-verification/verify-code' element={<Step2 />} />
           <Route
-            path="/email-verification"
+            path='/email-verification'
             element={
               <VerifyEmail
                 appLoading={appLoading}
@@ -140,15 +145,15 @@ export default function App() {
             }
           />
 
-          <Route path="/onboarding/1" element={<FirstScreen />} />
-          <Route path="/onboarding/2" element={<SecondScreen />} />
-          <Route path="/onboarding/3" element={<ThirdScreen />} />
-          <Route path="/onboarding/4" element={<FourthScreen />} />
-          <Route path="/onboarding/5" element={<FifthScreen />} />
-          <Route path="/onboarding/6" element={<SixthScreen />} />
-          <Route path="/onboarding/7" element={<SeventhScreen />} />
+          <Route path='/onboarding/1' element={<FirstScreen />} />
+          <Route path='/onboarding/2' element={<SecondScreen />} />
+          <Route path='/onboarding/3' element={<ThirdScreen />} />
+          <Route path='/onboarding/4' element={<FourthScreen />} />
+          <Route path='/onboarding/5' element={<FifthScreen />} />
+          <Route path='/onboarding/6' element={<SixthScreen />} />
+          <Route path='/onboarding/7' element={<SeventhScreen />} />
           <Route
-            path="/onboarding/8"
+            path='/onboarding/8'
             element={
               <EighthScreen
                 appLoading={appLoading}
@@ -158,26 +163,27 @@ export default function App() {
           />
 
           <Route
-            path="/signin"
+            path='/signin'
             element={
               <SignIn appLoading={appLoading} setAppLoading={setAppLoading} />
             }
           />
-          <Route path="/signin/forgot-password" element={<Forgot />} />
-          <Route path="/signin/change-password" element={<ChangePassword />} />
-          <Route path="/signin/password-reset" element={<PasswordUpdate />} />
+          <Route path='/signin/forgot-password' element={<Forgot />} />
+          <Route path='/signin/change-password' element={<ChangePassword />} />
+          <Route path='/signin/password-reset' element={<PasswordUpdate />} />
 
           <Route element={<DashboardLayout showRoute={showRoute} />}>
-            <Route path="/dashboard" element={<Content />} />
+            <Route path='/dashboard' element={<Content />} />
             <Route
-              path="/contacts"
+              path='/contacts'
               element={<Contacts showRoute={showRoute} />}
             />
-            <Route path="/audit_logs" element={<Audit />} />
-            <Route path="/intelligence" element={<Reports />} />
-            <Route path="/integrations" element={<Integrations />} />
-            <Route path="/settings" element={<Settings />} />
-            <Route path="/inbox/:type" element={<Channels />} />
+            <Route path='/audit_logs' element={<Audit />} />
+            <Route path='/intelligence' element={<Reports />} />
+            <Route path='/integrations' element={<Integrations />} />
+            <Route path='/settings' element={<Settings />} />
+            <Route path='/inbox/:type' element={<Channels />} />
+            <Route path='/inbox/:type/:id' element={<Channels />} />
           </Route>
         </Routes>
       </section>
