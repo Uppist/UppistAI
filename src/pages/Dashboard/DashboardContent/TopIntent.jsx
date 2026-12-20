@@ -1,13 +1,18 @@
 /** @format */
 
 import { useContext, useState } from "react";
-import { ChannelContext, DashboardContext } from "../../../contexts/Context";
+import {
+  ChannelContext,
+  ContactContext,
+  DashboardContext,
+} from "../../../contexts/Context";
 import { useLocation } from "react-router-dom";
 import OrderStatus from "./OrderStatus";
 
 export default function TopIntent({ topIntentHealth = [] } = {}) {
   const { topIntent } = useContext(DashboardContext);
   const { conversations } = useContext(ChannelContext);
+  const { contacts } = useContext(ContactContext);
 
   const [topClick, setTopClick] = useState(false);
 
@@ -23,7 +28,7 @@ export default function TopIntent({ topIntentHealth = [] } = {}) {
     setTopClick((prevId) => (prevId === id ? null : id));
   }
 
-  // console.log(intent);
+  // console.log(contacts);
 
   return (
     <>

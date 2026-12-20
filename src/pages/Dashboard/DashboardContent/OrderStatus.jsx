@@ -4,14 +4,6 @@ import { formatTime } from "../../../utils/Time";
 import { toast } from "react-toastify";
 
 export default function OrderStatus({ conversations, onClose }) {
-  const contacts = [
-    {
-      name: "Sarah Collins",
-      channel: "whatsapp",
-      interaction: "12",
-      date: "APR 1,2026 / 09:45 PM",
-    },
-  ];
   const navigate = useNavigate();
 
   function openConversation(conversation) {
@@ -34,43 +26,45 @@ export default function OrderStatus({ conversations, onClose }) {
     });
   }
   return (
-    <div className='dropdown'>
+    <div className='dropdown' onClick={(event) => event.stopPropagation()}>
       {/*overlay */}
 
       <div className='overlay' onClick={onClose}></div>
       {/*User Container */}
       <div className='absolute flex flex-col gap-y-4  bg-white rounded-lg p-8 pl-15 pr-15 items-end justify-center '>
-        <svg
-          className='cursor-pointer flex'
+        <button
+          type='button'
+          className='cursor-pointer'
           onClick={onClose}
-          width='12'
-          height='12'
-          viewBox='0 0 12 12'
-          fill='none'
-          xmlns='http://www.w3.org/2000/svg'>
-          <path
-            d='M0.75 11.236L5.993 5.993L11.236 11.236M11.236 0.75L5.992 5.993L0.75 0.75'
-            stroke='#2B2B2B'
-            strokeWidth='1.5'
-            strokeLinecap='round'
-            strokeLinejoin='round'
-          />
-        </svg>
+          aria-label='Close order status'>
+          <svg
+            width='12'
+            height='12'
+            viewBox='0 0 12 12'
+            fill='none'
+            xmlns='http://www.w3.org/2000/svg'>
+            <path
+              d='M0.75 11.236L5.993 5.993L11.236 11.236M11.236 0.75L5.992 5.993L0.75 0.75'
+              stroke='#2B2B2B'
+              strokeWidth='1.5'
+              strokeLinecap='round'
+              strokeLinejoin='round'
+            />
+          </svg>
+        </button>
 
-        <div className='flex flex-col gap-y-6.5 w-full h-140 overflow-scroll no-scrollbar'>
+        <div className='flex flex-col gap-y-6.5 w-full overflow-scroll no-scrollbar'>
           {" "}
           <div className='flex flex-col gap-y-2 items-center'>
             <span className='text-xl font-semibold text-bg'>Order Status</span>
             <p className='text-grey text-base font-normal w-auto text-center'>
-              Conversations and contacts currently tagged with this intent
-              across all channels.{" "}
+              Interactions and contacts currently tagged with this intent across
+              all channels.{" "}
             </p>
           </div>
           {/**conversation */}
           <div className='flex flex-col gap-2.5'>
-            <h2 className='font-semibold text-black text-base'>
-              Conversations
-            </h2>
+            <h2 className='font-semibold text-black text-base'>Interactions</h2>
 
             <div className='border border-[#E5E7EB] p-4.5 rounded-[14px]'>
               <div className='flex flex-col gap-2.5 '>
@@ -151,7 +145,7 @@ export default function OrderStatus({ conversations, onClose }) {
               </div>
             </div>
           </div>
-          {/*contact */}
+          {/* contact
           <div className='flex flex-col gap-2.5'>
             {" "}
             <h2 className='font-semibold text-black text-base'>Contacts</h2>
@@ -178,13 +172,12 @@ export default function OrderStatus({ conversations, onClose }) {
                       {data.date}
                     </span>
 
-                    <div
-                      className='flex items-center gap-2.5'>
+                    <div className='flex items-center gap-2.5'>
                       <span className='text-xs font-normal text-[#667085]'>
                         View
                       </span>
                       {/*order svg */}
-                      <svg
+          {/* <svg
                         width='9'
                         className='rotate-180'
                         height='9'
@@ -199,9 +192,9 @@ export default function OrderStatus({ conversations, onClose }) {
                     </div>
                   </div>
                 </div>
-              ))}
-            </div>
-          </div>
+              ))} */}
+          {/* </div> */}
+          {/* </div> */}
         </div>
       </div>
     </div>
