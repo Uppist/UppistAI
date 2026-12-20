@@ -25,14 +25,14 @@ export default function PeakHours({ peak }) {
               {" "}
               Busiest hour
             </span>
-            <span className='text-xs font-semibold text-bg'> Busiest hour</span>
+            <span className='text-xs font-semibold text-bg'> 11am to 12pm</span>
           </div>
           <div className='flex items-center gap-2'>
             <span className='text-xs font-normal text-[#667085]'>
               {" "}
               Quietest hour
             </span>
-            <span className='text-xs font-semibold text-bg'> Busiest hour</span>
+            <span className='text-xs font-semibold text-bg'> 3am to 4am</span>
           </div>
         </div>
       </div>
